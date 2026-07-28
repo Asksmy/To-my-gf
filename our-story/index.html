@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Nuestra Historia — Volumen I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-navy: #17120f;
+    --deep-plum: #30201d;
+    --parchment: #f4ead3;
+    --parchment-dim: #dfcfad;
+    --gold: #a9793f;
+    --gold-soft: #d7b77a;
+    --amber: #d19a58;
+    --moon: #d8c7a9;
+    --rose: #a96c65;
+    --soft-white: #f6eedc;
+    --ink-text: #312416;
+    --display: 'Cormorant Garamond', serif;
+    --body: 'EB Garamond', serif;
+    --hand: 'Caveat', cursive;
+    --ui: 'Jost', sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+  html,body{
+    margin:0; padding:0; height:100%;
+    background:
+      radial-gradient(ellipse at 50% 23%, rgba(169,105,55,.24), transparent 38%),
+      radial-gradient(ellipse at 50% -10%, var(--deep-plum) 0%, var(--ink-navy) 55%, #0c0907 100%);
+    font-family: var(--body);
+    color: var(--soft-white);
+    overflow: hidden;
+  }
+
+  /* ---------- ambient stars ---------- */
+  #stars{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+  .star{
+    position:absolute; background: var(--soft-white); border-radius:50%;
+    opacity:.5; animation-name: twinkle; animation-timing-function: ease-in-out; animation-iteration-count: infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:.12; }
+    50%{ opacity:var(--peak,.7); }
+  }
+
+  /* ---------- ambient light (a character, not decoration) ---------- */
+  #ambient-light{ position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden; }
+  .glow{ position:absolute; border-radius:50%; filter: blur(70px); }
+  .glow-amber{
+    width:46vw; height:46vw; left:-12vw; bottom:-16vw;
+    background: radial-gradient(circle, var(--amber) 0%, transparent 70%);
+    opacity:.16;
+    animation: driftAmber 51s ease-in-out infinite alternate;
+  }
+  .glow-moon{
+    width:38vw; height:38vw; right:-10vw; top:-12vw;
+    background: radial-gradient(circle, var(--moon) 0%, transparent 70%);
+    opacity:.14;
+    animation: driftMoon 67s ease-in-out infinite alternate;
+  }
+  @keyframes driftAmber{
+    0%{ transform: translate(0,0) scale(1); opacity:.13; }
+    45%{ transform: translate(3vw,-4vw) scale(1.08); opacity:.19; }
+    100%{ transform: translate(-2vw,2vw) scale(1); opacity:.15; }
+  }
+  @keyframes driftMoon{
+    0%{ transform: translate(0,0) scale(1); opacity:.11; }
+    55%{ transform: translate(-3vw,3vw) scale(1.06); opacity:.17; }
+    100%{ transform: translate(2vw,-2vw) scale(1); opacity:.13; }
+  }
+
+  /* ---------- drifting dust ---------- */
+  #dust{ position:fixed; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
+  .mote{
+    position:absolute; bottom:-10px; border-radius:50%;
+    background: radial-gradient(circle, rgba(255,247,225,.95), rgba(255,247,225,0) 72%);
+    animation-name: driftUp; animation-timing-function: linear; animation-iteration-count: infinite;
+  }
+  @keyframes driftUp{
+    0%{ transform: translate(0,0); opacity:0; }
+    10%{ opacity:.55; }
+    88%{ opacity:.3; }
+    100%{ transform: translate(var(--dx,18px), -112vh); opacity:0; }
+  }
+
+  body::after{
+    content:''; position:fixed; inset:0; z-index:2; pointer-events:none;
+    background: radial-gradient(ellipse at 50% 42%, transparent 42%, rgba(4,3,9,.48) 100%);
+  }
+  body::before{
+    content:''; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.34;
+    background:
+      repeating-linear-gradient(102deg, transparent 0 17px, rgba(233,183,103,.035) 18px 19px, transparent 20px 37px),
+      repeating-linear-gradient(83deg, transparent 0 39px, rgba(0,0,0,.09) 40px 41px, transparent 42px 78px);
+    mix-blend-mode:screen;
+  }
+
+  /* ---------- layout shell ---------- */
+  #book{
+    position:relative; z-index:3;
+    height:100%; width:100%;
+    display:flex; align-items:center; justify-content:center;
+    padding: clamp(14px, 4vw, 40px);
+    animation: bookSway 24s ease-in-out infinite;
+    perspective: 1900px;
+  }
+  #book::before{
+    content:''; position:absolute; width:min(830px, 84vw); height:105px; bottom:clamp(5%, 7vh, 12%);
+    border-radius:50%; pointer-events:none; z-index:-2; filter:blur(21px);
+    background:radial-gradient(ellipse, rgba(0,0,0,.76), rgba(0,0,0,0) 68%);
+    transform:rotate(-1.2deg);
+  }
+  @media (max-width:700px){
+    #book{ padding: 8px; }
+  }
+  @keyframes bookSway{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    26%{ transform: translateY(-3px) rotate(.12deg); }
+    52%{ transform: translateY(1px) rotate(-.08deg); }
+    78%{ transform: translateY(-2px) rotate(.06deg); }
+  }
+
+  #progress{
+    position:fixed; top:0; left:0; height:1.5px; z-index:6;
+    background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+    box-shadow: 0 0 10px rgba(230,200,140,.5);
+    width:0%; opacity:.7; transition: width 1.1s cubic-bezier(.22,1,.36,1);
+  }
+
+  /* ---------- the open spread (two pages at once) ---------- */
+  .spread{
+    position:absolute;
+    width:min(940px, 94vw);
+    height:min(640px, 84vh);
+    display:flex; flex-direction:row;
+    border-radius:6px;
+    box-shadow: 0 36px 82px rgba(0,0,0,.62), 0 7px 16px rgba(15,8,3,.26), 0 0 0 1px rgba(126,89,42,.38);
+    opacity:0;
+    transform-origin: 2% 50%;
+    backface-visibility: hidden;
+    transform: translateZ(var(--lift,0px)) rotateY(var(--spin,0deg)) rotate(var(--tilt,0deg));
+    pointer-events:none;
+    transition: opacity .35s ease;
+  }
+  .spread::before{
+    content:''; position:absolute; z-index:-1; inset:5px -8px -9px;
+    border-radius:4px 7px 8px 5px;
+    background:repeating-linear-gradient(180deg, #c9b58c 0 1px, #eadbbc 1px 3px, #bfa97e 3px 4px);
+    box-shadow:0 11px 17px rgba(0,0,0,.44), inset 0 1px rgba(255,249,226,.5);
+    transform:translateZ(-8px) rotate(var(--tilt,0deg)); opacity:.94;
+  }
+  .spread::after{
+    content:''; position:absolute; inset:0; border-radius:6px; pointer-events:none;
+    background:linear-gradient(100deg, rgba(27,14,4,.72), rgba(110,74,36,.2) 26%, transparent 52%, rgba(255,241,206,.16) 78%, rgba(42,24,8,.34));
+    opacity: calc(var(--fold, 0) * .9 + var(--turn-light, 0));
+    mix-blend-mode:multiply;
+  }
+  .leaf{
+    position:relative; flex:1 1 50%; min-width:0; height:100%;
+    background: linear-gradient(160deg, #f9f0dc 0%, var(--parchment) 54%, var(--parchment-dim) 100%);
+    color: var(--ink-text);
+    padding: clamp(20px, 3.4vw, 48px) clamp(18px, 3.6vw, 42px);
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center;
+    overflow-y:auto;
+  }
+  .leaf::-webkit-scrollbar{ width:0; }
+  .leaf.dense{ justify-content:flex-start; padding-top:clamp(24px, 4vw, 48px); }
+  .leaf.dense p{ font-size:clamp(11px, 2.3vw, 15px); line-height:1.38; margin-bottom:8px; }
+  .leaf:first-child{ border-radius: 6px 0 0 6px; }
+  .leaf:last-child{ border-radius: 0 6px 6px 0; }
+  .leaf::before{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:.062; mix-blend-mode: multiply;
+  }
+  .leaf::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(90deg, rgba(87,55,19,.13), transparent 7%, transparent 88%, rgba(255,250,224,.26)),
+      linear-gradient(180deg, rgba(255,251,231,.32), transparent 13%, transparent 84%, rgba(105,70,29,.1));
+    box-shadow:inset 0 0 18px rgba(88,55,22,.08), inset 0 -2px 3px rgba(91,53,13,.12);
+  }
+  .spread.active .leaf::after{ animation:paperBreath 22s ease-in-out infinite alternate; }
+  @keyframes paperBreath{
+    0%{ opacity:.78; }
+    100%{ opacity:1; }
+  }
+  .gutter{
+    flex:0 0 12px; width:12px; height:100%; position:relative; z-index:1;
+    background:linear-gradient(90deg, rgba(17,8,2,.46), rgba(76,45,16,.26) 28%, rgba(248,226,181,.14) 50%, rgba(69,39,13,.28) 70%, rgba(11,6,2,.48));
+    box-shadow:inset 3px 0 5px rgba(0,0,0,.25), inset -3px 0 5px rgba(255,240,200,.11);
+  }
+
+  @media (max-width: 700px){
+    .spread{ width:min(600px, 97vw); height:min(700px, 84vh); }
+    .spread:not(.unique){ display:block; }
+    .spread:not(.unique) .leaf{
+      display:none; position:absolute; inset:0; width:100%; height:100%;
+      padding:clamp(22px, 7vw, 36px) clamp(20px, 8vw, 34px); border-radius:6px;
+    }
+    .spread:not(.unique) .leaf.mobile-visible{ display:flex; }
+    .spread:not(.unique) .leaf.mobile-visible{ animation:mobileLeafArrive .55s cubic-bezier(.22,.85,.28,1) both; }
+    .spread:not(.unique) .gutter,.spread.unique .gutter{ display:none; }
+    .spread.unique .leaf{ position:absolute; inset:0; width:100%; border-radius:6px; }
+    .spread.active .leaf:not(.mobile-visible) .ink-char{ opacity:0; animation:none; }
+    .gutter{ flex:0 0 7px; width:7px; }
+  }
+  @keyframes mobileLeafArrive{ from{ opacity:0; transform:translateY(5px); } to{ opacity:1; transform:translateY(0); } }
+
+  .eyebrow{
+    font-family: var(--ui); font-size: clamp(8.5px, 2vw, 10.5px); letter-spacing: .22em;
+    text-transform: uppercase; color: var(--gold); opacity:.85;
+    margin-bottom: clamp(7px, 2vw, 12px);
+  }
+  h1.title{
+    font-family: var(--display); font-weight:500; font-style:italic;
+    font-size: clamp(20px, 8vw, 42px); margin: 0 0 6px 0; line-height:1.12;
+  }
+  h2.chapter-title{
+    font-family: var(--display); font-weight:600;
+    font-size: clamp(16px, 5.6vw, 30px); margin: 0 0 clamp(9px,2.6vw,16px) 0; line-height:1.18;
+  }
+  p{
+    font-family: var(--body); font-size: clamp(12px, 3.4vw, 17px);
+    line-height:1.55; margin: 0 0 clamp(7px,2vw,12px) 0; max-width: 42ch;
+  }
+  .sub{
+    font-family: var(--hand); font-size: clamp(13px, 3.6vw, 16px); color:#6b5f45; margin-top: clamp(8px,2vw,14px);
+  }
+
+  .squiggle{ width: clamp(32px,8vw,44px); height:14px; margin: clamp(8px,2vw,12px) 0; opacity:.65; }
+  .squiggle svg{ width:100%; height:100%; fill:none; stroke:var(--gold); stroke-width:1.6; }
+
+  /* ---------- hand-drawn doodle stickers ---------- */
+  .doodle{ position:absolute; pointer-events:none; z-index:1; transform-origin:center; }
+  .doodle svg{ width:100%; height:100%; display:block; }
+  .doodle.sparkle svg{ fill:var(--gold); opacity:.5; }
+  .doodle.heart svg{ fill:none; stroke:var(--rose); stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; opacity:.55; }
+  .doodle.star svg{ fill:none; stroke:var(--gold); stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; opacity:.5; }
+  .tape{
+    position:absolute; width:60px; height:19px; z-index:2;
+    background:rgba(191,154,110,.37);
+    background-image:linear-gradient(100deg, transparent, rgba(255,247,220,.22), transparent);
+    box-shadow: 0 2px 5px rgba(0,0,0,.15);
+  }
+  @media (max-width:700px){
+    .doodle{ scale: .68; }
+    .tape{ scale: .75; }
+  }
+
+  /* ---------- the book has thickness: fanned page edges, always there ---------- */
+  #stack{
+    position:absolute; z-index:-1; pointer-events:none;
+    width:min(940px, 94vw); height:min(640px, 84vh);
+  }
+  .leafedge{
+    position:absolute; top:5px; bottom:5px; width:13px; border-radius:3px;
+    background:repeating-linear-gradient(180deg, #c9b58b 0 1px, #eddfc2 1px 3px, #c1aa80 3px 4px);
+    box-shadow:0 14px 27px rgba(0,0,0,.48), inset 1px 0 rgba(255,250,222,.38);
+  }
+  .le1{ left:-5px; transform:rotate(-1deg); }
+  .le2{ left:-9px; transform:rotate(-1.8deg); opacity:.82; }
+  .le3{ left:-12px; transform:rotate(-2.6deg); opacity:.6; }
+  .le4{ right:-5px; transform:rotate(1deg); }
+  .le5{ right:-9px; transform:rotate(1.8deg); opacity:.82; }
+  .le6{ right:-12px; transform:rotate(2.6deg); opacity:.6; }
+  @media (max-width:700px){
+    #stack{ width:min(600px, 97vw); height:min(700px, 84vh); }
+    .leafedge{ width:7px; }
+    .le1{ left:-3px; } .le2{ left:-5px; } .le3{ left:-7px; }
+    .le4{ right:-3px; } .le5{ right:-5px; } .le6{ right:-7px; }
+  }
+
+  /* ---------- decorated page backgrounds, one per theme ---------- */
+  .leaf{
+    background-image: linear-gradient(160deg, var(--parchment) 0%, var(--parchment-dim) 100%);
+    background-repeat: no-repeat; background-size: cover;
+  }
+  .leaf.pat-sparkle{
+    background-image: linear-gradient(160deg, var(--parchment) 0%, var(--parchment-dim) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='%23c9a15c' fill-opacity='0.16'%3E%3Cpath d='M10 4 L11.5 8.5 L16 10 L11.5 11.5 L10 16 L8.5 11.5 L4 10 L8.5 8.5 Z'/%3E%3Cpath d='M46 32 L47.5 36.5 L52 38 L47.5 39.5 L46 44 L44.5 39.5 L40 38 L44.5 36.5 Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat, repeat; background-size: cover, 60px 60px;
+  }
+  .leaf.pat-heart{
+    background-image: linear-gradient(160deg, var(--parchment) 0%, var(--parchment-dim) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23d99a8f' stroke-opacity='0.22' stroke-width='1.4'%3E%3Cpath d='M14 22s-6-4.2-8-7.6C4.4 11 5.6 8 8.4 8c1.6 0 2.6.9 3.2 1.8C12.2 8.9 13.2 8 14.8 8c2.8 0 4 3 3.6 6.4C16.4 17.8 14 22 14 22z'/%3E%3Cpath d='M50 46s-6-4.2-8-7.6c-1.6-3.4-.4-6.4 2.4-6.4 1.6 0 2.6.9 3.2 1.8.6-.9 1.6-1.8 3.2-1.8 2.8 0 4 3 3.6 6.4C52.4 41.8 50 46 50 46z'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat, repeat; background-size: cover, 64px 64px;
+  }
+  .leaf.pat-star{
+    background-image: linear-gradient(160deg, var(--parchment) 0%, var(--parchment-dim) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70'%3E%3Cg fill='none' stroke='%23c9a15c' stroke-opacity='0.18' stroke-width='1.2'%3E%3Cpath d='M16 6 L17.8 11.5 L23.5 12.2 L19.2 15.9 L20.5 21.5 L16 18.3 L11.5 21.5 L12.8 15.9 L8.5 12.2 L14.2 11.5 Z'/%3E%3Cpath d='M52 34 L53.8 39.5 L59.5 40.2 L55.2 43.9 L56.5 49.5 L52 46.3 L47.5 49.5 L48.8 43.9 L44.5 40.2 L50.2 39.5 Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat, repeat; background-size: cover, 70px 70px;
+  }
+  .leaf.pat-dot{
+    background-image: linear-gradient(160deg, var(--parchment) 0%, var(--parchment-dim) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Ccircle cx='6' cy='6' r='1.3' fill='%23c9a15c' fill-opacity='0.22'/%3E%3Ccircle cx='24' cy='20' r='1.3' fill='%23c9a15c' fill-opacity='0.22'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, repeat; background-size: cover, 34px 34px;
+  }
+
+  /* Each spread carries a slightly different stock of paper and a private trace of use. */
+  .spread:nth-of-type(2) .leaf{ background-color:#f3e6ca; }
+  .spread:nth-of-type(3) .leaf{ filter:saturate(.96) sepia(.018); }
+  .spread:nth-of-type(4) .leaf{ filter:saturate(.94) sepia(.025); }
+  .spread:nth-of-type(5) .leaf{ filter:saturate(.9) sepia(.045); }
+  .spread:nth-of-type(6) .leaf{ filter:saturate(.93) sepia(.03); }
+  .spread:nth-of-type(7) .leaf{ filter:saturate(.9) sepia(.055); }
+  .spread:nth-of-type(8) .leaf:not(.closing){ filter:saturate(.86) sepia(.07); }
+  .margin-note{
+    position:absolute; z-index:3; max-width:96px; font-family:var(--hand); font-size:14px;
+    line-height:1.02; color:rgba(92,61,39,.7); pointer-events:none;
+  }
+  .margin-note::after{ content:''; display:block; width:70%; margin-top:2px; border-bottom:1px solid rgba(169,108,101,.5); transform:rotate(-2deg); }
+  .pressed-flower{
+    position:absolute; z-index:2; width:38px; height:48px; opacity:.7; pointer-events:none;
+    filter:drop-shadow(1px 2px 1px rgba(67,38,15,.18)); transform:rotate(12deg);
+  }
+  .pressed-flower::before,.pressed-flower::after{ content:''; position:absolute; border-radius:50% 50% 46% 46%; background:rgba(144,103,55,.33); }
+  .pressed-flower::before{ width:22px; height:32px; left:5px; top:1px; transform:rotate(-33deg); }
+  .pressed-flower::after{ width:13px; height:31px; left:18px; top:15px; background:rgba(92,113,57,.35); transform:rotate(29deg); }
+  .coffee-stain{
+    position:absolute; z-index:1; width:68px; height:68px; border:2px solid rgba(128,82,38,.12);
+    border-radius:50%; pointer-events:none; transform:rotate(14deg);
+    box-shadow:inset 0 0 0 5px rgba(128,82,38,.025), 4px -3px 0 -1px rgba(128,82,38,.06);
+  }
+  .corner-fold{
+    position:absolute; z-index:4; right:0; bottom:0; width:46px; height:46px; pointer-events:none;
+    background:linear-gradient(135deg, transparent 0 49%, rgba(170,136,83,.35) 50% 51%, #e5d2a8 52% 100%);
+    filter:drop-shadow(-3px -3px 3px rgba(79,48,19,.12));
+  }
+  .ribbon{
+    position:absolute; z-index:3; width:17px; height:76px; top:-12px; right:17%; pointer-events:none;
+    background:linear-gradient(90deg, #6e3940, #b56a65 46%, #703541);
+    box-shadow:2px 3px 5px rgba(36,13,12,.28); transform:rotate(2deg);
+  }
+  .ribbon::after{
+    content:''; position:absolute; bottom:-10px; left:0; border-left:8.5px solid transparent;
+    border-right:8.5px solid transparent; border-top:10px solid #783a43;
+  }
+
+  /* Ink arrives with a trace of freshness, then settles into the paper. */
+  .ink-char{ opacity:0; display:inline; }
+  .ink-settled .ink-char{ opacity:1 !important; animation:none !important; filter:none !important; text-shadow:none !important; }
+  .spread.active .ink-char{
+    animation:inkWrite .18s cubic-bezier(.21,.8,.36,1) forwards;
+    animation-delay:var(--ink-delay, 0s);
+  }
+  @keyframes inkWrite{
+    0%{ opacity:0; color:rgba(72,51,25,.1); filter:blur(1.2px); }
+    52%{ opacity:1; color:#3d2b18; text-shadow:0 0 2px rgba(85,54,25,.23); filter:blur(0); }
+    100%{ opacity:1; color:inherit; text-shadow:none; filter:none; }
+  }
+
+  /* ---------- pasted stickers ---------- */
+  .sticker{
+    position:absolute; z-index:2; width:60px; padding:7px 5px 6px;
+    background:#fff8e9; border-radius:2px;
+    box-shadow: 0 8px 18px rgba(0,0,0,.28), 0 0 0 1px rgba(0,0,0,.05);
+    display:flex; flex-direction:column; align-items:center; gap:3px;
+  }
+  .sticker svg{ width:26px; height:26px; }
+  .sticker .sticker-label{ font-family:var(--hand); font-size:11px; color:#6b5f45; line-height:1; }
+  .sticker-tape{
+    position:absolute; top:-7px; left:50%; transform:translateX(-50%) rotate(-3deg);
+    width:30px; height:12px; background:rgba(217,154,143,.42); box-shadow:0 2px 4px rgba(0,0,0,.12);
+  }
+  .seal{
+    width:44px; height:44px; border-radius:50%; padding:0; background:transparent; box-shadow:none;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .seal-circle{
+    width:100%; height:100%; border-radius:50%;
+    background: radial-gradient(circle at 34% 30%, var(--gold-soft), var(--gold));
+    display:flex; align-items:center; justify-content:center;
+    font-family: var(--hand); font-size:14px; color:#3a2c12;
+    box-shadow: 0 6px 14px rgba(0,0,0,.32), inset 0 0 0 2px rgba(255,255,255,.25);
+  }
+
+  /* ---------- cover leaf ---------- */
+  .leaf.cover .title{ font-size: clamp(30px, 5.6vw, 48px); font-style: normal; }
+  .leaf.cover .names{ font-family: var(--hand); font-size: 21px; color:#5a4e34; margin-top: 20px; }
+  .hint{
+    font-family: var(--hand); font-size: 15px;
+    color:#8a7c5c; margin-top: 26px; opacity:.55;
+    animation: pulseHint 3.6s ease-in-out infinite;
+  }
+  @keyframes pulseHint{ 0%,100%{opacity:.35;} 50%{opacity:.7;} }
+
+  /* ---------- reveal lines (Las Pequeñas Cosas) ---------- */
+  .reveal-line{ opacity:0; transform: translateY(10px); }
+  .spread.active .reveal-line{ animation-name: revealUp; animation-timing-function: ease-out; animation-fill-mode: forwards; }
+  .spread.active .reveal-line:nth-child(1){ animation-duration: 1.05s; animation-delay: .2s; }
+  .spread.active .reveal-line:nth-child(2){ animation-duration: 1.2s; animation-delay: .78s; }
+  .spread.active .reveal-line:nth-child(3){ animation-duration: 1.1s; animation-delay: 1.42s; }
+  .spread.active .reveal-line:nth-child(4){ animation-duration: 1.25s; animation-delay: 2.03s; }
+  .spread.active .reveal-line:nth-child(5){ animation-duration: 1.15s; animation-delay: 2.71s; }
+  .spread.active .reveal-line:nth-child(6){ animation-duration: 1.3s; animation-delay: 3.32s; }
+  @keyframes revealUp{ to{ opacity:1; transform: translateY(0); } }
+
+  /* ---------- floating words (El Idioma Que Creamos) ---------- */
+  .word-cluster{ display:flex; flex-wrap:wrap; gap:9px; justify-content:center; max-width: 320px; margin-top: 6px; }
+  .word-chip{
+    font-family: var(--display); font-style: italic; font-size: 15px;
+    padding: 6px 14px; border: 1px solid rgba(201,161,92,.55); border-radius: 999px;
+    color: #4a3f26; opacity:0;
+    animation: chipIn 1.2s cubic-bezier(.22,.9,.25,1.04) forwards, bob 7.4s ease-in-out infinite;
+  }
+  .word-chip:nth-child(1){ animation-delay: .1s, 2.1s; }
+  .word-chip:nth-child(2){ animation-delay: .42s, 1.4s; }
+  .word-chip:nth-child(3){ animation-delay: .74s, 2.6s; }
+  .word-chip:nth-child(4){ animation-delay: 1.08s, .9s; }
+  .word-chip:nth-child(5){ animation-delay: 1.4s, 1.9s; }
+  .word-chip:nth-child(6){ animation-delay: 1.74s, 3.1s; }
+  .word-chip:nth-child(7){ animation-delay: 2.1s, .5s; }
+  @keyframes chipIn{ to{ opacity:1; transform: rotate(var(--r,0deg)) translateY(0); } }
+  @keyframes bob{ 0%,100%{ transform: rotate(var(--r,0deg)) translateY(0); } 50%{ transform: rotate(var(--r,0deg)) translateY(-5px); } }
+
+  /* ---------- tomorrow list ---------- */
+  .toc{ list-style:none; padding:0; margin: 4px 0 0 0; width:100%; max-width: 320px; text-align:left; }
+  .toc li{
+    font-family: var(--body); font-size: 14.5px; color: var(--ink-text);
+    display:flex; align-items:baseline; gap:7px; padding: 7px 0;
+    border-bottom: 1px dotted rgba(90,78,52,.35);
+  }
+  .toc li span.blank{ flex:1; font-style: italic; color:#5a4e34; }
+  .toc li span.mark{ color: var(--gold); font-family: var(--display); font-style:italic; }
+
+  /* ---------- freeze moment illustration ---------- */
+  .moment-art{ width: 140px; height: 96px; margin: 2px 0 14px 0; position:relative; }
+  .moon{
+    position:absolute; top:2px; right:14px; width:20px; height:20px; border-radius:50%;
+    background: radial-gradient(circle at 35% 35%, #fff8e6, var(--gold-soft));
+    box-shadow: 0 0 14px rgba(230,200,140,.7);
+  }
+  .phone{
+    position:absolute; bottom:4px; width:24px; height:42px; border-radius:6px;
+    border: 2px solid #5a4e34; background: rgba(90,78,52,.06);
+  }
+  .phone.left{ left: 36px; transform: rotate(-8deg); }
+  .phone.right{ left: 72px; transform: rotate(6deg); }
+  .cup{
+    position:absolute; bottom:8px; left:10px; width:13px; height:11px; border-radius: 0 0 5px 5px;
+    border: 2px solid #5a4e34; border-top:none;
+  }
+  .cup::after{
+    content:''; position:absolute; right:-6px; top:-2px; width:6px; height:7px;
+    border:2px solid #5a4e34; border-left:none; border-radius: 0 6px 6px 0;
+  }
+  .wave{
+    position:absolute; bottom:24px; left:60px; width:28px; height:16px;
+    border-top: 2px solid rgba(90,78,52,.5); border-radius: 50%;
+  }
+
+  /* ---------- embedded video moment ---------- */
+  .video-frame{
+    width: min(190px, 55vw); border-radius: 10px; overflow:hidden;
+    box-shadow:0 18px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(156,111,58,.42), 5px 6px 0 rgba(255,248,222,.78), 7px 8px 0 rgba(92,60,25,.14);
+    margin: 6px 0 12px 0; background:#000;
+  }
+  .video-frame video{ display:block; width:100%; height:auto; filter: sepia(.08) saturate(1.05); }
+  .video-caption{ font-family: var(--hand); font-size: 15px; color:#8a7c5c; opacity:.75; }
+
+  /* ---------- a "unique" spread: one moment spanning both pages ---------- */
+  .spread.unique .leaf{ padding:0; }
+  .centerfold{
+    position:absolute; inset: clamp(10px, 3.4vw, 30px);
+    z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; color: var(--ink-text); pointer-events:auto;
+  }
+  .video-frame-big{ width: min(280px, 46vw); }
+  .centerfold.cinema{ inset:clamp(10px, 2.2vw, 22px); }
+  .cinema .eyebrow{
+    position:absolute; z-index:4; top:12px; left:50%; transform:translateX(-50%);
+    padding:5px 12px; background:rgba(248,237,211,.78); box-shadow:0 2px 9px rgba(55,31,9,.12);
+  }
+  .cinema > p{ display:none; }
+  .cinema .video-frame-big{
+    width:100%; height:100%; max-width:none; margin:0; border-radius:5px;
+    background:#080706; box-shadow:0 15px 32px rgba(36,19,5,.4), 0 0 0 1px rgba(126,85,37,.48);
+  }
+  .cinema .video-frame-big video{ width:100%; height:100%; object-fit:contain; }
+  .cinema .video-caption{
+    position:absolute; z-index:4; bottom:11px; left:50%; transform:translateX(-50%);
+    padding:3px 9px; color:#f4dfb3; background:rgba(15,9,4,.62); border-radius:999px;
+  }
+  @media (max-width:700px){
+    .video-frame-big{ width: min(190px, 58vw); }
+    .leaf.dense{ padding-top:22px; }
+    .leaf.dense p{ font-size:12px; line-height:1.35; }
+    .centerfold.cinema{ inset:9px; }
+    .cinema .eyebrow{ top:8px; font-size:8px; }
+    .cinema .video-caption{ bottom:7px; font-size:11px; }
+  }
+
+  /* ---------- epilogue / pen line ---------- */
+  .leaf.final .title{ font-size: clamp(21px, 3.8vw, 28px); }
+  .ink-line{ width: 120px; height: 24px; margin: 4px auto 8px auto; }
+  .ink-line path{
+    fill:none; stroke: var(--gold); stroke-width:2; stroke-linecap:round;
+    stroke-dasharray: 220; stroke-dashoffset: 220;
+  }
+  .spread.active .ink-line path{ animation: draw 2.2s cubic-bezier(.22,1,.36,1) forwards .5s; }
+  @keyframes draw{ to{ stroke-dashoffset: 0; } }
+  .page-count{ font-family: var(--hand); font-size: 16px; color:#6b5f45; margin-top: 8px; opacity:0; }
+  .spread.active .page-count{ animation: revealUp 1.1s ease forwards 2.9s; }
+
+  /* ---------- closing / spine reveal ---------- */
+  .leaf.closing{ background: transparent; }
+  .leaf.closing::before,.leaf.closing::after{ content:none; }
+  .spine-wrap{ display:flex; flex-direction:column; align-items:center; }
+  .spine{
+    width: 52px; height: 176px; border-radius: 4px;
+    background: linear-gradient(180deg, #2c2440, #1a1530);
+    box-shadow: 0 20px 60px rgba(0,0,0,.6), inset -3px 0 6px rgba(0,0,0,.4), inset 3px 0 6px rgba(255,255,255,.04);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; transform: translateY(14px);
+  }
+  .spread.active .spine{ animation: revealUp 1.6s ease forwards .6s; }
+  .spine span{
+    writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg);
+    font-family: var(--display); font-style: italic; font-size: 18px; letter-spacing:.08em;
+    color: var(--gold-soft);
+  }
+  .closing-text{ color: var(--soft-white); opacity:0; font-family: var(--hand); font-size: 18px; margin-top:18px; }
+  .spread.active .closing-text{ animation: revealUp 1.3s ease forwards 1.8s; }
+  .leaf.closing p, .leaf.closing .doodle{ color: var(--soft-white); }
+
+  /* The last spread is a shelf: this volume has a home, and space for the next ones. */
+  .spread.shelf{ box-shadow:0 32px 75px rgba(0,0,0,.55); border:1px solid rgba(196,146,75,.26); overflow:hidden; }
+  .spread.shelf::before,.spread.shelf::after{ content:none; }
+  .shelf .leaf{ background:transparent; }
+  .shelf .gutter{ display:none; }
+  .shelf-scene{
+    position:absolute; inset:0; z-index:1; overflow:hidden;
+    background:
+      radial-gradient(ellipse at 50% 10%, rgba(229,186,112,.18), transparent 40%),
+      repeating-linear-gradient(94deg, rgba(255,255,255,.025) 0 1px, transparent 1px 15px),
+      linear-gradient(150deg, #21130c, #5a321b 48%, #1d100b);
+  }
+  .shelf-scene::before,.shelf-scene::after{
+    content:''; position:absolute; left:-4%; width:108%; height:28px;
+    background:linear-gradient(180deg, #9b6332, #472514 58%, #1d0d08);
+    box-shadow:0 7px 12px rgba(0,0,0,.55), inset 0 2px rgba(255,216,147,.18);
+  }
+  .shelf-scene::before{ top:27%; }
+  .shelf-scene::after{ bottom:16%; }
+  .shelf .centerfold{ z-index:3; justify-content:flex-end; padding-bottom:clamp(30px, 7vh, 65px); }
+  .shelf-books{
+    display:flex; align-items:flex-end; gap:clamp(12px, 2.5vw, 30px); height:clamp(150px, 34vh, 225px);
+    transform:translateY(-38px);
+  }
+  .shelf-book{
+    position:relative; display:flex; align-items:center; justify-content:center; border-radius:4px 4px 2px 2px;
+    box-shadow:8px 9px 13px rgba(0,0,0,.45), inset 3px 0 rgba(255,237,187,.12), inset -3px 0 rgba(0,0,0,.25);
+  }
+  .shelf-book span{ writing-mode:vertical-rl; transform:rotate(180deg); font-family:var(--display); letter-spacing:.11em; white-space:nowrap; }
+  .shelf-book.current{ width:58px; height:100%; background:linear-gradient(90deg, #20152d, #4a3156 45%, #21142b); color:#e5c37e; }
+  .shelf-book.future{ width:34px; height:72%; background:linear-gradient(90deg, #494128, #8b7642 55%, #453b21); color:rgba(246,225,172,.82); }
+  .shelf-book.future:nth-child(3){ height:82%; background:linear-gradient(90deg, #4b2523, #8d4840 55%, #3b1a19); }
+  .shelf-book.future:nth-child(4){ height:61%; background:linear-gradient(90deg, #2a4135, #5f8067 55%, #1e3027); }
+  .shelf-label{
+    position:absolute; bottom:13px; color:rgba(246,226,181,.8);
+    font-family:var(--hand); font-size:16px; text-shadow:0 1px 2px rgba(0,0,0,.55);
+  }
+
+  /* ---------- nav (quiet, not instructional) ---------- */
+  #nav{
+    position:fixed; bottom: clamp(12px, 3vh, 26px); left:0; right:0;
+    display:flex; align-items:center; justify-content:center; gap: 20px;
+    z-index: 5; font-family: var(--ui);
+  }
+  .nav-btn{
+    background:none; border:none; color: var(--soft-white); cursor:pointer;
+    width: 40px; height: 40px; padding:0;
+    display:flex; align-items:center; justify-content:center;
+    opacity: .32; transition: opacity .6s ease, transform .3s ease;
+  }
+  .nav-btn:hover{ opacity:.85; transform: translateY(-1px); }
+  .nav-btn:disabled{ opacity: .06; cursor:default; pointer-events:none; }
+  .nav-btn svg{ width:13px; height:13px; }
+  #nav-dots{ display:flex; align-items:center; gap:7px; }
+  .dot{
+    width:5px; height:5px; border-radius:50%; background: rgba(230,220,190,.28);
+    transition: background .7s ease, transform .7s ease, box-shadow .7s ease;
+  }
+  .dot.active{ background: var(--gold-soft); transform: scale(1.7); box-shadow: 0 0 7px rgba(230,200,140,.65); }
+
+  @media (max-width:700px){
+    .word-cluster{ gap:6px; max-width:100%; }
+    .word-chip{ font-size: clamp(10.5px, 3vw, 14px); padding: 4px 10px; }
+    .toc{ max-width:100%; }
+    .toc li{ font-size: clamp(11px, 3vw, 14px); padding:5px 0; gap:5px; }
+    .moment-art{ width:96px; height:66px; }
+    .video-frame{ width:min(120px, 40vw); }
+    .video-caption{ font-size:12px; }
+    .sticker{ scale:.72; }
+    .ink-line{ width:96px; height:20px; }
+    .page-count{ font-size:13px; }
+    .spine{ width:38px; height:130px; }
+    .spine span{ font-size:14px; }
+    .closing-text{ font-size:14px; margin-top:12px; }
+    .hint{ font-size:12px; margin-top:16px; }
+    .leaf.cover .names{ font-size:17px; margin-top:12px; }
+    .shelf-books{ gap:11px; height:135px; transform:translateY(-25px); }
+    .shelf-book.current{ width:43px; }
+    .shelf-book.future{ width:25px; }
+    .shelf-book span{ font-size:12px; }
+    .shelf-label{ bottom:9px; font-size:13px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div id="ambient-light"><span class="glow glow-amber"></span><span class="glow glow-moon"></span></div>
+<div id="dust"></div>
+<div id="progress"></div>
+
+<div id="book">
+
+  <div id="stack">
+    <span class="leafedge le1"></span>
+    <span class="leafedge le2"></span>
+    <span class="leafedge le3"></span>
+    <span class="leafedge le4"></span>
+    <span class="leafedge le5"></span>
+    <span class="leafedge le6"></span>
+  </div>
+
+  <!-- Spread 1: Cover · Prólogo -->
+  <div class="spread" style="--tilt:-0.3deg;">
+    <div class="leaf cover pat-sparkle">
+      <div class="margin-note" style="top:37px; left:42px; transform:rotate(-8deg);">guárdalo aquí</div>
+      <div class="ribbon"></div>
+      <div class="doodle sparkle" style="top:14px; left:16px; width:22px; height:22px; transform:rotate(-10deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+      </div>
+      <div class="tape" style="top:-6px; right:44px; transform:rotate(6deg);"></div>
+      <div class="sticker seal" style="top:-12px; right:20px; transform:rotate(9deg);">
+        <div class="seal-circle">S+L</div>
+      </div>
+      <div class="doodle star" style="bottom:18px; right:20px; width:26px; height:26px; transform:rotate(14deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 2 L14.7 8.6 L22 9.3 L16.5 14.1 L18.2 21.3 L12 17.3 L5.8 21.3 L7.5 14.1 L2 9.3 L9.3 8.6 Z"/></svg>
+      </div>
+      <div class="eyebrow">Nuestra Historia</div>
+      <h1 class="title">Volumen I</h1>
+      <div class="squiggle"><svg viewBox="0 0 28 12"><path d="M2 6 Q 8 0 14 6 T 26 6"/></svg></div>
+      <p style="font-style:italic; max-width:26ch;">Escrita cada día. Por nosotros.</p>
+      <div class="names">Steven &amp; Luisa</div>
+      <div class="hint">cuando quieras, hay más</div>
+    </div>
+    <div class="gutter"></div>
+    <div class="leaf pat-dot">
+      <div class="corner-fold"></div>
+      <div class="doodle heart" style="bottom:16px; left:18px; width:22px; height:22px; transform:rotate(-8deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-5.2-10-9.5C.5 8 2 4 5.5 4c2 0 3.3 1.1 4 2.2C10.2 5.1 11.5 4 13.5 4 17 4 18.5 8 20 11.5 16.5 15.8 12 21 12 21z"/></svg>
+      </div>
+      <div class="doodle sparkle" style="top:12px; right:16px; width:18px; height:18px; transform:rotate(8deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+      </div>
+      <div class="eyebrow">Prólogo</div>
+      <p>Este libro no está terminado.</p>
+      <p>Nunca lo estará — creo que ese es el punto. Pero pensé que podíamos empezar por el primer capítulo, y ver a dónde nos lleva.</p>
+      <div class="squiggle"><svg viewBox="0 0 28 12"><path d="M2 6 Q 8 0 14 6 T 26 6"/></svg></div>
+      <p class="sub">tres meses después</p>
+    </div>
+  </div>
+
+  <!-- Spread 2: Dos Mundos · El Idioma Que Creamos -->
+  <div class="spread" style="--tilt:0.2deg;">
+    <div class="leaf pat-star">
+      <div class="doodle star" style="top:14px; right:14px; width:22px; height:22px; transform:rotate(-12deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 2 L14.7 8.6 L22 9.3 L16.5 14.1 L18.2 21.3 L12 17.3 L5.8 21.3 L7.5 14.1 L2 9.3 L9.3 8.6 Z"/></svg>
+      </div>
+      <div class="doodle sparkle" style="bottom:16px; left:14px; width:18px; height:18px; transform:rotate(10deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+      </div>
+      <div class="eyebrow">Capítulo I</div>
+      <h2 class="chapter-title">Dos Mundos</h2>
+      <p>De todas las versiones de esta vida, en cada ciudad, en cada día común que pudo habernos mantenido separados — de alguna forma no seguimos siendo desconocidos.</p>
+      <p>Dos mundos distintos, más cerca de lo que la distancia debería permitir.</p>
+      <p style="font-style:italic;">Eso todavía no se siente como suerte. Se siente como algo que elegimos, una y otra vez, durante tres meses seguidos.</p>
+    </div>
+    <div class="gutter"></div>
+    <div class="leaf pat-heart">
+      <div class="margin-note" style="bottom:27px; right:22px; transform:rotate(4deg);">solo nuestro</div>
+      <div class="sticker" style="top:14px; right:12px; transform:rotate(7deg);">
+        <div class="sticker-tape"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d99a8f" stroke-width="1.4"><path d="M12 21s-7.5-5.2-10-9.5C.5 8 2 4 5.5 4c2 0 3.3 1.1 4 2.2C10.2 5.1 11.5 4 13.5 4 17 4 18.5 8 20 11.5 16.5 15.8 12 21 12 21z"/></svg>
+        <div class="sticker-label">n.n</div>
+      </div>
+      <div class="doodle heart" style="top:12px; left:16px; width:20px; height:20px; transform:rotate(-6deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-5.2-10-9.5C.5 8 2 4 5.5 4c2 0 3.3 1.1 4 2.2C10.2 5.1 11.5 4 13.5 4 17 4 18.5 8 20 11.5 16.5 15.8 12 21 12 21z"/></svg>
+      </div>
+      <div class="doodle sparkle" style="bottom:14px; right:18px; width:20px; height:20px; transform:rotate(-8deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+      </div>
+      <div class="eyebrow">Capítulo II</div>
+      <h2 class="chapter-title">El Idioma Que Creamos</h2>
+      <p>En algún punto del camino, dejamos de hablar solo en palabras que todos entienden.</p>
+      <div class="word-cluster">
+        <span class="word-chip" style="--r:-1.6deg;">Amour</span>
+        <span class="word-chip" style="--r:1.1deg;">Mi niño</span>
+        <span class="word-chip" style="--r:-0.7deg;">Mi niña</span>
+        <span class="word-chip" style="--r:1.8deg;">Bom diaaa</span>
+        <span class="word-chip" style="--r:-1.2deg;">Mi princesa</span>
+        <span class="word-chip" style="--r:0.6deg;">No sueñes cosas feas</span>
+        <span class="word-chip" style="--r:-0.9deg;">Cochinos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spread 3: Las Pequeñas Cosas · Lo Que Amarte Me Ha Enseñado -->
+  <div class="spread" style="--tilt:-0.22deg;">
+    <div class="leaf pat-heart dense">
+      <div class="pressed-flower" style="bottom:21px; left:26px;"></div>
+      <div class="coffee-stain" style="top:31px; right:38px;"></div>
+      <div class="sticker" style="top:12px; right:14px; transform:rotate(-6deg);">
+        <div class="sticker-tape"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c9a15c" stroke-width="1.3"><path d="M15 4a8 8 0 1 0 5 14.2A8.5 8.5 0 0 1 15 4z"/><path d="M19 3.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"/></svg>
+        <div class="sticker-label">sh...</div>
+      </div>
+      <div class="doodle sparkle" style="top:10px; left:14px; width:18px; height:18px; transform:rotate(6deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+      </div>
+      <div class="doodle heart" style="bottom:12px; right:16px; width:20px; height:20px; transform:rotate(10deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-5.2-10-9.5C.5 8 2 4 5.5 4c2 0 3.3 1.1 4 2.2C10.2 5.1 11.5 4 13.5 4 17 4 18.5 8 20 11.5 16.5 15.8 12 21 12 21z"/></svg>
+      </div>
+      <div class="eyebrow">Capítulo III</div>
+      <h2 class="chapter-title">Las Pequeñas Cosas</h2>
+      <p class="reveal-line">No creo que te des cuenta de cómo cambia tu voz cuando tienes sueño — lo indefensa que suena, y lo tierna que es al mismo tiempo.</p>
+      <p class="reveal-line">O de lo nerviosa que te pones cuando te digo algo bonito — cómo te trabas con las palabras y tienes que volver a empezar.</p>
+      <p class="reveal-line">O de cómo te "enojas" por las cosas más pequeñas — solo para que te consienta un poco más.</p>
+      <p class="reveal-line">O de cómo empezaste a decir las cosas como yo las digo, sin darte cuenta — un eco más pequeño y más tierno de mí.</p>
+      <p class="reveal-line">O de cómo me dices que no sueñe cosas feas, porque ahora estás conmigo, justo antes de que los dos nos quedemos dormidos.</p>
+      <p class="reveal-line">O de que lo primero que preguntas, cada mañana, es si tu niño durmió bien.</p>
+    </div>
+    <div class="gutter"></div>
+    <div class="leaf pat-dot">
+      <div class="doodle star" style="bottom:14px; left:16px; width:20px; height:20px; transform:rotate(-14deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 2 L14.7 8.6 L22 9.3 L16.5 14.1 L18.2 21.3 L12 17.3 L5.8 21.3 L7.5 14.1 L2 9.3 L9.3 8.6 Z"/></svg>
+      </div>
+      <div class="doodle sparkle" style="top:14px; right:14px; width:18px; height:18px; transform:rotate(-6deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+      </div>
+      <div class="eyebrow">Capítulo IV</div>
+      <h2 class="chapter-title">Lo Que Amarte Me Ha Enseñado</h2>
+      <p>A tener paciencia. A escuchar antes de hablar. A preguntar en vez de asumir.</p>
+      <p>No siempre estuvimos de acuerdo en las cosas pequeñas — como a qué hora decir buenas noches. Pero aprendimos a hablarlo en vez de dejarlo así.</p>
+      <p style="font-style:italic;">Hasta nuestros desacuerdos terminaron enseñándonos a amarnos mejor. Eso no es algo que dé por sentado.</p>
+    </div>
+  </div>
+
+  <!-- Spread 4: Hogar · Si Pudiera Congelar Un Momento -->
+  <div class="spread" style="--tilt:0.16deg;">
+    <div class="leaf pat-sparkle">
+      <div class="margin-note" style="top:36px; left:32px; transform:rotate(-5deg);">me acuerdo de esto</div>
+      <div class="doodle heart" style="top:12px; right:16px; width:20px; height:20px; transform:rotate(8deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-5.2-10-9.5C.5 8 2 4 5.5 4c2 0 3.3 1.1 4 2.2C10.2 5.1 11.5 4 13.5 4 17 4 18.5 8 20 11.5 16.5 15.8 12 21 12 21z"/></svg>
+      </div>
+      <div class="doodle sparkle" style="bottom:14px; left:14px; width:18px; height:18px; transform:rotate(-10deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+      </div>
+      <div class="eyebrow">Capítulo V</div>
+      <h2 class="chapter-title">Hogar</h2>
+      <p>Antes pensaba que un hogar era un lugar.</p>
+      <p style="font-style:italic;">Ahora sé que un hogar puede responder cuando digo "bom diaaa".</p>
+      <p class="sub">— Volumen 0, si alguna vez lo buscas</p>
+    </div>
+    <div class="gutter"></div>
+    <div class="leaf pat-star">
+      <div class="tape" style="top:-6px; left:30px; transform:rotate(-5deg);"></div>
+      <div class="sticker" style="top:10px; right:12px; transform:rotate(8deg);">
+        <div class="sticker-tape"></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c9a15c" stroke-width="1.3"><path d="M15 4a8 8 0 1 0 5 14.2A8.5 8.5 0 0 1 15 4z"/></svg>
+        <div class="sticker-label">11:47pm</div>
+      </div>
+      <div class="doodle star" style="bottom:12px; right:14px; width:18px; height:18px; transform:rotate(12deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 2 L14.7 8.6 L22 9.3 L16.5 14.1 L18.2 21.3 L12 17.3 L5.8 21.3 L7.5 14.1 L2 9.3 L9.3 8.6 Z"/></svg>
+      </div>
+      <div class="eyebrow">Si Pudiera Congelar Un Momento</div>
+      <div class="moment-art">
+        <div class="moon"></div>
+        <div class="wave"></div>
+        <div class="phone left"></div>
+        <div class="phone right"></div>
+        <div class="cup"></div>
+      </div>
+      <p style="font-style:italic;">Es este — tu voz, un poco cansada, justo antes de quedarnos dormidos los dos en una llamada.</p>
+      <p>Es la única parte de mi día en la que de verdad descanso.</p>
+    </div>
+  </div>
+
+  <!-- Spread 5: Lo Que Sonaba (video across the whole spread) -->
+  <div class="spread unique" style="--tilt:-0.18deg;">
+    <div class="leaf pat-sparkle"></div>
+    <div class="gutter"></div>
+    <div class="leaf pat-sparkle"></div>
+    <div class="centerfold cinema">
+      <div class="tape" style="top:2px; left:38%; transform:rotate(-3deg);"></div>
+      <div class="doodle sparkle" style="top:8%; left:8%; width:18px; height:18px; transform:rotate(-8deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+      </div>
+      <div class="doodle star" style="bottom:10%; right:9%; width:18px; height:18px; transform:rotate(10deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 2 L14.7 8.6 L22 9.3 L16.5 14.1 L18.2 21.3 L12 17.3 L5.8 21.3 L7.5 14.1 L2 9.3 L9.3 8.6 Z"/></svg>
+      </div>
+      <div class="eyebrow">Lo Que Sonaba</div>
+      <p style="font-style:italic; max-width:30ch;">Hay recuerdos que no caben solo en palabras. Este es uno de ellos.</p>
+      <div class="video-frame video-frame-big">
+        <video class="song-video" playsinline preload="metadata" controls>
+          <source src="assets/lo-que-sonaba.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="video-caption">toca para escuchar</div>
+    </div>
+  </div>
+
+  <!-- Spread 6: Mañana · Epílogo -->
+  <div class="spread" style="--tilt:0.14deg;">
+    <div class="leaf pat-dot">
+      <div class="pressed-flower" style="top:28px; left:25px; transform:rotate(-14deg) scale(.78);"></div>
+      <div class="doodle star" style="top:12px; right:16px; width:18px; height:18px; transform:rotate(-10deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 2 L14.7 8.6 L22 9.3 L16.5 14.1 L18.2 21.3 L12 17.3 L5.8 21.3 L7.5 14.1 L2 9.3 L9.3 8.6 Z"/></svg>
+      </div>
+      <div class="doodle sparkle" style="bottom:14px; left:14px; width:16px; height:16px; transform:rotate(8deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+      </div>
+      <div class="eyebrow">Capítulo VI</div>
+      <h2 class="chapter-title">Mañana</h2>
+      <ul class="toc">
+        <li><span class="mark">—</span><span class="blank">Quedarnos dormidos en el mismo cuarto</span></li>
+        <li><span class="mark">—</span><span class="blank">Cocinar algo que nos sale mal, juntos</span></li>
+        <li><span class="mark">—</span><span class="blank">Conocer a quienes nos criaron</span></li>
+        <li><span class="mark">—</span><span class="blank">El primer viaje que todavía no hemos planeado</span></li>
+        <li><span class="mark">—</span><span class="blank">Una película cuyo nombre olvidamos a los cinco minutos</span></li>
+        <li><span class="mark">—</span><span class="blank">Todo lo demás que aún no hemos soñado</span></li>
+      </ul>
+    </div>
+    <div class="gutter"></div>
+    <div class="leaf final pat-sparkle">
+      <div class="doodle sparkle" style="top:14px; left:16px; width:18px; height:18px; transform:rotate(10deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
+      </div>
+      <div class="doodle heart" style="bottom:14px; right:16px; width:20px; height:20px; transform:rotate(-8deg);">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-5.2-10-9.5C.5 8 2 4 5.5 4c2 0 3.3 1.1 4 2.2C10.2 5.1 11.5 4 13.5 4 17 4 18.5 8 20 11.5 16.5 15.8 12 21 12 21z"/></svg>
+      </div>
+      <div class="eyebrow">Epílogo</div>
+      <h2 class="title">Solo hemos escrito el comienzo.</h2>
+      <svg class="ink-line" viewBox="0 0 140 28"><path d="M4,20 C 30,4 45,26 70,14 C 95,2 110,24 136,10"/></svg>
+      <div class="page-count">Página 31 de ∞</div>
+    </div>
+  </div>
+
+  <!-- Spread 7: Cierre — the shelf where this volume belongs -->
+  <div class="spread unique shelf" style="--tilt:0.05deg;">
+    <div class="leaf closing"></div>
+    <div class="gutter"></div>
+    <div class="leaf closing"></div>
+    <div class="shelf-scene" aria-hidden="true"></div>
+    <div class="centerfold">
+      <div class="shelf-books" aria-label="Nuestra colección de historias">
+        <div class="shelf-book future"><span>Volumen II</span></div>
+        <div class="shelf-book current"><span>Nuestra Historia · I</span></div>
+        <div class="shelf-book future"><span>Por escribir</span></div>
+        <div class="shelf-book future"><span>Algún día</span></div>
+      </div>
+      <div class="shelf-label">la próxima página... la escribimos nosotros</div>
+    </div>
+  </div>
+
+</div>
+
+<div id="nav">
+  <button class="nav-btn" id="prevBtn" aria-label="Página anterior">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <div id="nav-dots"></div>
+  <button class="nav-btn" id="nextBtn" aria-label="Página siguiente">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+</div>
+
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- ambient stars, each with its own irregular rhythm ----
+  var starsEl = document.getElementById('stars');
+  var starCount = window.innerWidth < 600 ? 36 : 76;
+  for(var i=0;i<starCount;i++){
+    var s = document.createElement('div');
+    s.className = 'star';
+    var size = (Math.random()*1.6 + 0.6).toFixed(2);
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = (Math.random()*100)+'%';
+    s.style.top = (Math.random()*100)+'%';
+    s.style.setProperty('--peak', (0.45 + Math.random()*0.4).toFixed(2));
+    if(!reduceMotion){
+      s.style.animationDuration = (4.1 + Math.random()*6.7).toFixed(2)+'s';
+      s.style.animationDelay = (-Math.random()*9).toFixed(2)+'s';
+    }
+    starsEl.appendChild(s);
+  }
+
+  // ---- drifting dust, never synchronized ----
+  if(!reduceMotion){
+    var dustEl = document.getElementById('dust');
+    var moteCount = window.innerWidth < 600 ? 10 : 18;
+    for(var d=0; d<moteCount; d++){
+      var m = document.createElement('div');
+      m.className = 'mote';
+      var msize = (2 + Math.random()*2.2).toFixed(1);
+      var duration = (27 + Math.random()*29).toFixed(1);
+      m.style.width = msize+'px';
+      m.style.height = msize+'px';
+      m.style.left = (Math.random()*100)+'%';
+      m.style.setProperty('--dx', ((Math.random()*60)-30).toFixed(0)+'px');
+      m.style.animationDuration = duration+'s';
+      m.style.animationDelay = (-Math.random()*duration).toFixed(1)+'s';
+      dustEl.appendChild(m);
+    }
+  }
+
+  // ---- spreads: physically-driven page-turn ----
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.spread'));
+  var current = 0;
+  var SPIN_AWAY = -122;
+  var TURN_MS = reduceMotion ? 1 : 1050;
+
+  // The narration is not revealed as UI: it arrives as ink, quietly, one letter at a time.
+  function prepareLivingText(){
+    pages.forEach(function(page){
+      var scopes = page.classList.contains('unique') ? [page] : Array.prototype.slice.call(page.querySelectorAll('.leaf'));
+      scopes.forEach(function(scope){
+        var cursor = .12;
+        var lines = scope.querySelectorAll('.eyebrow, h1.title, h2.chapter-title, p');
+        Array.prototype.forEach.call(lines, function(line){
+          if(line.classList.contains('sub') || line.classList.contains('hint') ||
+            line.classList.contains('video-caption') || line.closest('.cinema') || line.closest('.shelf')) return;
+          var copy = line.textContent;
+          if(!copy || !copy.trim()) return;
+          line.setAttribute('aria-label', copy);
+          line.textContent = '';
+          if(line.classList.contains('reveal-line')) line.classList.remove('reveal-line');
+          for(var c=0; c<copy.length; c++){
+            var character = copy.charAt(c);
+            if(/\s/.test(character)){
+              line.appendChild(document.createTextNode(character));
+            } else {
+              var mark = document.createElement('span');
+              mark.className = 'ink-char';
+              mark.textContent = character;
+              mark.style.setProperty('--ink-delay', cursor.toFixed(3)+'s');
+              line.appendChild(mark);
+            }
+            cursor += reduceMotion ? 0 : .0105;
+          }
+          cursor += .20;
+        });
+        scope.dataset.inkEnd = cursor.toFixed(2);
+      });
+    });
+  }
+  prepareLivingText();
+
+  function settleInk(scope){
+    if(!scope || scope.classList.contains('ink-settled') || scope.dataset.inkTimer) return;
+    scope.dataset.inkTimer = 'true';
+    window.setTimeout(function(){ scope.classList.add('ink-settled'); }, ((parseFloat(scope.dataset.inkEnd) || 0) + .25) * 1000);
+  }
+
+  function cubicBezier(p1x,p1y,p2x,p2y){
+    function A(a1,a2){ return 1-3*a2+3*a1; }
+    function B(a1,a2){ return 3*a2-6*a1; }
+    function C(a1){ return 3*a1; }
+    function calcX(t){ return ((A(p1x,p2x)*t+B(p1x,p2x))*t+C(p1x))*t; }
+    function calcY(t){ return ((A(p1y,p2y)*t+B(p1y,p2y))*t+C(p1y))*t; }
+    function derivX(t){ return (3*A(p1x,p2x)*t*t)+(2*B(p1x,p2x)*t)+C(p1x); }
+    return function(x){
+      var t = x;
+      for(var i=0;i<8;i++){
+        var d = derivX(t);
+        if(Math.abs(d) < 1e-6) break;
+        t -= (calcX(t)-x)/d;
+      }
+      return calcY(t);
+    };
+  }
+  var ease = cubicBezier(.45,0,.15,1);
+
+  function turnPage(el, fromAngle, toAngle, onDone){
+    var start = null;
+    function step(ts){
+      if(start === null) start = ts;
+      var t = Math.min(1, (ts-start)/TURN_MS);
+      var angle = fromAngle + (toAngle-fromAngle)*ease(t);
+      var momentum = Math.sin(Math.PI * t);
+      el.style.setProperty('--spin', angle.toFixed(2)+'deg');
+      el.style.setProperty('--fold', Math.min(1, Math.abs(angle)/Math.abs(SPIN_AWAY)*0.85).toFixed(3));
+      el.style.setProperty('--lift', (-9 * momentum).toFixed(2)+'px');
+      el.style.setProperty('--turn-light', (0.16 * momentum).toFixed(3));
+      if(t < 1){ requestAnimationFrame(step); }
+      else {
+        el.style.setProperty('--lift', '0px');
+        el.style.setProperty('--turn-light', '0');
+        if(onDone) onDone();
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var progress = document.getElementById('progress');
+  var dotsEl = document.getElementById('nav-dots');
+  var busy = false;
+  var mobileBook = window.matchMedia('(max-width: 700px)').matches;
+  var mobileUnits = [];
+
+  if(mobileBook){
+    pages.forEach(function(spread){
+      if(spread.classList.contains('unique')){
+        mobileUnits.push({spread:spread, leaf:null});
+      } else {
+        Array.prototype.forEach.call(spread.querySelectorAll('.leaf'), function(leaf){
+          mobileUnits.push({spread:spread, leaf:leaf});
+        });
+      }
+    });
+  }
+
+  function totalUnits(){ return mobileBook ? mobileUnits.length : pages.length; }
+  function settleSpread(spread){
+    if(spread.classList.contains('unique')){ settleInk(spread); return; }
+    Array.prototype.forEach.call(spread.querySelectorAll('.leaf'), settleInk);
+  }
+
+  var dots = Array.from({length:totalUnits()}).map(function(){
+    var dot = document.createElement('span');
+    dot.className = 'dot';
+    dotsEl.appendChild(dot);
+    return dot;
+  });
+
+  function updateChrome(){
+    dots.forEach(function(dot, idx){ dot.classList.toggle('active', idx === current); });
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === totalUnits() - 1;
+    progress.style.width = totalUnits() > 1 ? (current/(totalUnits()-1)*100) + '%' : '0%';
+  }
+
+  function initPages(){
+    if(mobileBook){ initMobilePages(); return; }
+    pages.forEach(function(el){
+      el.style.setProperty('--spin', '0deg');
+      el.style.setProperty('--fold', '0');
+      el.style.opacity = '0';
+      el.style.zIndex = '0';
+      el.style.pointerEvents = 'none';
+    });
+    var first = pages[0];
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        first.style.zIndex = '2';
+        first.style.opacity = '1';
+        first.style.pointerEvents = 'auto';
+        first.classList.add('active');
+        settleSpread(first);
+      });
+    });
+    updateChrome();
+  }
+
+  function revealMobileUnit(unit){
+    if(unit.leaf){
+      Array.prototype.forEach.call(unit.spread.querySelectorAll('.leaf'), function(leaf){
+        leaf.classList.toggle('mobile-visible', leaf === unit.leaf);
+      });
+      settleInk(unit.leaf);
+    } else {
+      settleInk(unit.spread);
+    }
+    unit.spread.classList.add('active');
+  }
+
+  function initMobilePages(){
+    pages.forEach(function(spread){
+      spread.style.setProperty('--spin', '0deg');
+      spread.style.setProperty('--fold', '0');
+      spread.style.opacity = '0';
+      spread.style.zIndex = '0';
+      spread.style.pointerEvents = 'none';
+      spread.classList.remove('active');
+      Array.prototype.forEach.call(spread.querySelectorAll('.leaf'), function(leaf){ leaf.classList.remove('mobile-visible'); });
+    });
+    var first = mobileUnits[0];
+    requestAnimationFrame(function(){
+      first.spread.style.zIndex = '2';
+      first.spread.style.opacity = '1';
+      first.spread.style.pointerEvents = 'auto';
+      revealMobileUnit(first);
+    });
+    updateChrome();
+  }
+
+  function goMobile(direction){
+    if(busy) return;
+    var target = current + direction;
+    if(target < 0 || target >= mobileUnits.length) return;
+    busy = true;
+    var outgoingUnit = mobileUnits[current];
+    var incomingUnit = mobileUnits[target];
+    var outgoing = outgoingUnit.spread;
+    var incoming = incomingUnit.spread;
+
+    if(outgoing === incoming){
+      outgoingUnit.leaf.classList.remove('mobile-visible');
+      revealMobileUnit(incomingUnit);
+      current = target;
+      updateChrome();
+      busy = false;
+      return;
+    }
+
+    if(direction > 0){
+      incoming.style.setProperty('--spin', '0deg');
+      incoming.style.setProperty('--fold', '0');
+      incoming.style.opacity = '1';
+      incoming.style.zIndex = '1';
+      incoming.style.pointerEvents = 'none';
+      revealMobileUnit(incomingUnit);
+      outgoing.style.zIndex = '2';
+      outgoing.classList.remove('active');
+      current = target;
+      updateChrome();
+      turnPage(outgoing, 0, SPIN_AWAY, function(){
+        outgoing.style.opacity = '0';
+        outgoing.style.zIndex = '0';
+        outgoing.style.pointerEvents = 'none';
+        outgoing.style.setProperty('--fold', '0');
+        incoming.style.zIndex = '2';
+        incoming.style.pointerEvents = 'auto';
+        busy = false;
+      });
+    } else {
+      incoming.style.opacity = '1';
+      incoming.style.setProperty('--fold', '.85');
+      incoming.style.zIndex = '2';
+      incoming.style.pointerEvents = 'none';
+      revealMobileUnit(incomingUnit);
+      outgoing.classList.remove('active');
+      outgoing.style.zIndex = '1';
+      outgoing.style.pointerEvents = 'none';
+      current = target;
+      updateChrome();
+      turnPage(incoming, SPIN_AWAY, 0, function(){
+        incoming.style.pointerEvents = 'auto';
+        incoming.style.setProperty('--fold', '0');
+        outgoing.style.opacity = '0';
+        outgoing.style.zIndex = '0';
+        busy = false;
+      });
+    }
+  }
+
+  function goNext(){
+    if(mobileBook){ goMobile(1); return; }
+    if(busy || current >= pages.length - 1) return;
+    busy = true;
+    var outgoing = pages[current];
+    var target = current + 1;
+    var incoming = pages[target];
+
+    incoming.style.setProperty('--spin', '0deg');
+    incoming.style.setProperty('--fold', '0');
+    incoming.style.opacity = '1';
+    incoming.style.zIndex = '1';
+    incoming.style.pointerEvents = 'none';
+    incoming.classList.add('active');
+    settleSpread(incoming);
+
+    outgoing.style.zIndex = '2';
+    outgoing.classList.remove('active');
+
+    current = target;
+    updateChrome();
+
+    turnPage(outgoing, 0, SPIN_AWAY, function(){
+      outgoing.style.opacity = '0';
+      outgoing.style.zIndex = '0';
+      outgoing.style.pointerEvents = 'none';
+      outgoing.style.setProperty('--fold', '0');
+      incoming.style.zIndex = '2';
+      incoming.style.pointerEvents = 'auto';
+      busy = false;
+    });
+  }
+
+  function goPrev(){
+    if(mobileBook){ goMobile(-1); return; }
+    if(busy || current <= 0) return;
+    busy = true;
+    var currentEl = pages[current];
+    var target = current - 1;
+    var incoming = pages[target];
+
+    // Pages already turned away are hidden; restore it before bringing it back.
+    incoming.style.opacity = '1';
+    incoming.style.setProperty('--fold', '.85');
+    incoming.style.zIndex = '2';
+    incoming.style.pointerEvents = 'none';
+
+    currentEl.classList.remove('active');
+    currentEl.style.zIndex = '1';
+    currentEl.style.pointerEvents = 'none';
+
+    current = target;
+    updateChrome();
+
+    turnPage(incoming, SPIN_AWAY, 0, function(){
+      incoming.classList.add('active');
+      settleSpread(incoming);
+      incoming.style.pointerEvents = 'auto';
+      incoming.style.setProperty('--fold', '0');
+      currentEl.style.opacity = '0';
+      currentEl.style.zIndex = '0';
+      busy = false;
+    });
+  }
+
+  prevBtn.addEventListener('click', goPrev);
+  nextBtn.addEventListener('click', goNext);
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight') goNext();
+    if(e.key === 'ArrowLeft') goPrev();
+  });
+
+  var touchStartX = null;
+  document.addEventListener('touchstart', function(e){ touchStartX = e.changedTouches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if(touchStartX === null) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    if(Math.abs(dx) > 50){
+      if(dx < 0) goNext(); else goPrev();
+    }
+    touchStartX = null;
+  }, {passive:true});
+
+  initPages();
+})();
+</script>
+
+</body>
+</html>
