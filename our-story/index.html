@@ -100,6 +100,61 @@
     mix-blend-mode:screen;
   }
 
+  /* ---------- first touch: a book waiting to be opened ---------- */
+  #opening-ritual{
+    position:fixed; inset:0; z-index:12; display:flex; align-items:center; justify-content:center;
+    overflow:hidden; border:0; padding:0; color:var(--soft-white); cursor:pointer;
+    font:inherit; background:
+      radial-gradient(ellipse at 50% 48%, rgba(213,150,75,.2), transparent 32%),
+      linear-gradient(145deg, #120c09, #2d170e 50%, #100b09);
+    transition:opacity 1.1s ease, visibility 0s linear 1.1s;
+  }
+  #opening-ritual::before{
+    content:''; position:absolute; inset:0; opacity:.52;
+    background:repeating-linear-gradient(94deg, transparent 0 32px, rgba(255,218,151,.035) 33px 34px, transparent 35px 65px);
+  }
+  #opening-ritual.opening{ opacity:0; visibility:hidden; }
+  .ritual-light{
+    position:absolute; width:min(95vw, 870px); height:58vh; border-radius:50%; filter:blur(38px);
+    background:radial-gradient(ellipse, rgba(234,174,92,.22), rgba(234,174,92,0) 67%);
+    animation:ritualGlow 8s ease-in-out infinite alternate;
+  }
+  @keyframes ritualGlow{ from{ opacity:.52; transform:scale(.94); } to{ opacity:.86; transform:scale(1.05); } }
+  .closed-book{
+    position:relative; z-index:1; width:min(420px, 72vw); height:min(250px, 35vh);
+    transform:perspective(900px) rotateX(54deg) rotateZ(-4deg); transform-style:preserve-3d;
+    animation:closedBookBreath 7s ease-in-out infinite;
+  }
+  @keyframes closedBookBreath{ 0%,100%{ transform:perspective(900px) rotateX(54deg) rotateZ(-4deg) translateY(0); } 50%{ transform:perspective(900px) rotateX(53deg) rotateZ(-3.6deg) translateY(-3px); } }
+  .closed-pages{
+    position:absolute; inset:10px -12px -13px 4px; border-radius:5px;
+    background:repeating-linear-gradient(180deg, #c7ad7c 0 2px, #f0dfbd 2px 4px, #bfa170 4px 5px);
+    box-shadow:0 30px 36px rgba(0,0,0,.62), inset 0 1px rgba(255,246,218,.6);
+    transform:translateZ(-10px);
+  }
+  .closed-cover{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border-radius:5px 8px 8px 5px; overflow:hidden; color:#e7c77e;
+    background:linear-gradient(130deg, #1c1225, #51345c 48%, #25152e);
+    box-shadow:inset 3px 0 rgba(255,224,166,.13), inset -5px 0 rgba(0,0,0,.3), 7px 8px 8px rgba(0,0,0,.27);
+    transform-origin:0% 50%;
+  }
+  .closed-cover::before{
+    content:''; position:absolute; inset:10px; border:1px solid rgba(231,199,126,.32); border-radius:3px;
+  }
+  .closed-cover span{ position:relative; font-family:var(--display); font-size:clamp(25px, 6vw, 39px); font-style:italic; }
+  .closed-cover small{ position:relative; margin-top:7px; font-family:var(--hand); font-size:15px; color:rgba(245,220,170,.75); }
+  .closed-ribbon{ position:absolute; z-index:2; top:-8px; right:21%; width:19px; height:87px; background:linear-gradient(90deg,#6c3340,#c4776d,#68313e); box-shadow:2px 3px 5px rgba(0,0,0,.3); }
+  .closed-ribbon::after{ content:''; position:absolute; bottom:-10px; border-left:9.5px solid transparent; border-right:9.5px solid transparent; border-top:10px solid #6b3340; }
+  .ritual-invitation{ position:absolute; z-index:2; bottom:clamp(10vh, 12vh, 108px); font-family:var(--hand); font-size:18px; color:rgba(246,230,195,.76); animation:invitationPulse 3.8s ease-in-out infinite; }
+  @keyframes invitationPulse{ 0%,100%{ opacity:.36; } 50%{ opacity:.86; } }
+  #opening-ritual.opening .closed-book{ animation:ritualOpen 1.35s cubic-bezier(.2,.8,.2,1) forwards; }
+  #opening-ritual.opening .ritual-light{ animation:ritualFlash 1.1s ease-out forwards; }
+  @keyframes ritualOpen{ 0%{ transform:perspective(900px) rotateX(54deg) rotateZ(-4deg); opacity:1; } 60%{ transform:perspective(900px) rotateX(29deg) rotateZ(-1deg) scale(1.08); opacity:1; } 100%{ transform:perspective(900px) rotateX(5deg) rotateZ(0) scale(1.23); opacity:0; } }
+  @keyframes ritualFlash{ to{ opacity:1; transform:scale(1.35); } }
+  #book{ opacity:1; transition:opacity 1s ease; }
+  body:not(.book-awake) #book, body:not(.book-awake) #nav, body:not(.book-awake) #progress{ opacity:0; pointer-events:none; }
+
   /* ---------- layout shell ---------- */
   #book{
     position:relative; z-index:3;
@@ -342,6 +397,30 @@
     content:''; position:absolute; bottom:-10px; left:0; border-left:8.5px solid transparent;
     border-right:8.5px solid transparent; border-top:10px solid #783a43;
   }
+  .bookmark{
+    position:absolute; z-index:7; top:-12px; right:18%; width:22px; height:112px;
+    background:linear-gradient(90deg, #542b35, #c77b72 47%, #602b37);
+    box-shadow:3px 5px 8px rgba(27,8,10,.3), inset 1px 0 rgba(255,226,195,.28);
+    transform:rotate(1.5deg); pointer-events:none;
+  }
+  .bookmark::before{
+    content:'para volver'; position:absolute; top:27px; left:50%; color:rgba(255,240,215,.88);
+    font-family:var(--hand); font-size:10px; white-space:nowrap; transform:translateX(-50%) rotate(90deg);
+  }
+  .bookmark::after{
+    content:''; position:absolute; bottom:-12px; left:0; border-left:11px solid transparent;
+    border-right:11px solid transparent; border-top:12px solid #6f3240;
+  }
+
+  /* A small family of papers: no two memories were saved on the same day. */
+  .paper-linen{ background-image:repeating-linear-gradient(0deg, rgba(132,96,53,.055) 0 1px, transparent 1px 5px), linear-gradient(145deg, #f6ead0, #dfc99f) !important; }
+  .paper-rose{ background-image:repeating-linear-gradient(0deg, transparent 0 24px, rgba(166,104,98,.12) 25px 26px), linear-gradient(145deg, #f5e4d4, #e8c5b8) !important; }
+  .paper-starlit{ background-image:radial-gradient(circle at 14% 17%, rgba(164,125,62,.2) 0 1px, transparent 1.8px), radial-gradient(circle at 82% 68%, rgba(164,125,62,.18) 0 1px, transparent 1.8px), linear-gradient(145deg, #eee6d1, #d8cfb4) !important; background-size:31px 31px, 43px 43px, cover !important; }
+  .paper-olive{ background-image:repeating-linear-gradient(112deg, transparent 0 13px, rgba(82,100,54,.055) 14px 15px), linear-gradient(145deg, #edf0d7, #cbd0ae) !important; }
+  .paper-honey{ background-image:radial-gradient(ellipse at 74% 15%, rgba(181,122,53,.11), transparent 25%), linear-gradient(145deg, #fae9c2, #e5c487) !important; }
+  .paper-moon{ background-image:radial-gradient(circle at 78% 16%, rgba(145,153,173,.17), transparent 18%), linear-gradient(145deg, #eee8d8, #c9c4b5) !important; }
+  .paper-sage{ background-image:repeating-linear-gradient(90deg, transparent 0 19px, rgba(84,111,72,.07) 20px 21px), linear-gradient(145deg, #edf0d6, #cbd4b1) !important; }
+  .paper-letter{ background-image:linear-gradient(90deg, transparent 0 31px, rgba(175,102,91,.22) 32px 33px, transparent 34px), repeating-linear-gradient(0deg, transparent 0 26px, rgba(112,132,158,.11) 27px 28px), linear-gradient(145deg, #faf0d9, #e6d1a8) !important; }
 
   /* Ink arrives with a trace of freshness, then settles into the paper. */
   .ink-char{ opacity:0; display:inline; }
@@ -567,6 +646,101 @@
     position:absolute; bottom:13px; color:rgba(246,226,181,.8);
     font-family:var(--hand); font-size:16px; text-shadow:0 1px 2px rgba(0,0,0,.55);
   }
+  .store-book{
+    position:absolute; bottom:13px; border:0; padding:0; background:transparent; cursor:pointer;
+    color:rgba(246,226,181,.8); font-family:var(--hand); font-size:16px;
+    text-shadow:0 1px 2px rgba(0,0,0,.55); transition:color .4s ease, transform .4s ease;
+  }
+  .store-book:hover,.store-book:focus-visible{ color:#fff0ca; transform:translateY(-2px); outline:none; }
+  .shelf-unwritten{
+    position:absolute; z-index:6; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center;
+    color:#4b3922; background:linear-gradient(145deg, #fbf0d8, #dfc89d); pointer-events:none;
+    box-shadow:inset 0 0 26px rgba(91,54,18,.14);
+  }
+  .shelf-unwritten::before{ content:''; position:absolute; inset:0; opacity:.06; background-image:repeating-linear-gradient(0deg, transparent 0 7px, rgba(93,65,30,.28) 8px 9px); }
+  .shelf-unwritten span{ position:relative; font-family:var(--display); font-style:italic; font-size:clamp(24px, 4vw, 39px); }
+  .shelf-unwritten small{ position:relative; margin-top:8px; font-family:var(--hand); font-size:17px; color:#8c6a43; }
+  .shelf-arriving .shelf-unwritten{ animation:unwrittenTurns 2.25s cubic-bezier(.22,.78,.25,1) forwards; }
+  .shelf-arriving .shelf-scene{ animation:shelfAppears 1.9s ease-out both; }
+  .shelf-arriving .shelf-books{ animation:booksArePlaced 1.45s cubic-bezier(.18,.8,.28,1.08) both .72s; }
+  .shelf-arriving .store-book{ animation:labelReturns .8s ease both 1.65s; }
+  @keyframes unwrittenTurns{ 0%,35%{ opacity:1; transform:rotateY(0); } 100%{ opacity:0; transform:perspective(1500px) rotateY(-72deg); visibility:hidden; } }
+  @keyframes shelfAppears{ from{ filter:brightness(.32); } to{ filter:brightness(1); } }
+  @keyframes booksArePlaced{ from{ opacity:0; transform:translateY(-62px); } to{ opacity:1; transform:translateY(-38px); } }
+  @keyframes labelReturns{ from{ opacity:0; } to{ opacity:1; } }
+
+  /* This leaf lives above the book, so the passage to the shelf can never read as a slide. */
+  #shelf-transition{
+    position:fixed; inset:0; z-index:11; display:flex; align-items:center; justify-content:center;
+    pointer-events:none; background:radial-gradient(ellipse at 50% 46%, #3b2214, #120b08 72%); opacity:1; transition:opacity .55s ease;
+  }
+  #shelf-transition[hidden]{ display:none; }
+  #shelf-transition.show{ opacity:1; }
+  #shelf-transition.revealing{ opacity:0; }
+  .last-unwritten-leaf{
+    position:relative; width:min(940px,94vw); height:min(640px,84vh); overflow:hidden;
+    border-radius:6px; color:#4b3922; background:linear-gradient(145deg, #fbf0d8, #dfc89d);
+    box-shadow:0 32px 82px rgba(0,0,0,.64), inset 0 0 26px rgba(91,54,18,.14);
+    transform-origin:2% 50%; backface-visibility:hidden;
+  }
+  .last-unwritten-leaf::before{
+    content:''; position:absolute; inset:0; opacity:.065;
+    background:repeating-linear-gradient(0deg, transparent 0 7px, rgba(93,65,30,.28) 8px 9px);
+  }
+  .last-unwritten-leaf::after{
+    content:''; position:absolute; top:0; bottom:0; left:50%; width:16px;
+    background:linear-gradient(90deg, rgba(32,18,4,.36), rgba(255,239,202,.12), rgba(32,18,4,.34));
+  }
+  .unwritten-words{ position:absolute; z-index:1; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .unwritten-words span{ font-family:var(--display); font-size:clamp(28px,4vw,42px); font-style:italic; }
+  .unwritten-words small{ margin-top:9px; font-family:var(--hand); font-size:18px; color:#8c6a43; }
+  #shelf-transition.turning .last-unwritten-leaf{ animation:lastLeafTurns 1.75s cubic-bezier(.18,.78,.18,1) forwards; }
+  #shelf-transition.turning .unwritten-words{ animation:inkRecedes 1.1s ease forwards .34s; }
+  @keyframes lastLeafTurns{ 0%,25%{ transform:perspective(1800px) rotateY(0); } 58%{ transform:perspective(1800px) rotateY(-24deg) translateZ(15px); } 100%{ transform:perspective(1800px) rotateY(-92deg) translateZ(8px); } }
+  @keyframes inkRecedes{ to{ opacity:0; transform:translateX(-28px); } }
+
+  /* A final, voluntary gesture: the stored book closes where it began. */
+  #ending-ritual{
+    position:fixed; inset:0; z-index:13; display:flex; align-items:center; justify-content:center;
+    overflow:hidden; border:0; padding:0; color:var(--soft-white); font:inherit;
+    background:radial-gradient(ellipse at 50% 48%, rgba(210,148,77,.2), transparent 32%), linear-gradient(145deg, #120c09, #2d170e 50%, #100b09);
+    opacity:0; transition:opacity .55s ease;
+  }
+  #ending-ritual[hidden]{ display:none; }
+  #ending-ritual.show{ opacity:1; }
+  #ending-ritual::before{ content:''; position:absolute; inset:0; opacity:.46; background:repeating-linear-gradient(94deg, transparent 0 32px, rgba(255,218,151,.035) 33px 34px, transparent 35px 65px); }
+  .ending-book{ position:relative; z-index:1; width:min(610px, 84vw); height:min(285px, 37vh); transform:perspective(1050px) rotateX(49deg) rotateZ(-2deg); transform-style:preserve-3d; }
+  .ending-pages{ position:absolute; inset:0; overflow:hidden; border-radius:5px; transform-origin:0% 50%; background:linear-gradient(90deg, #ebd9b6 0 49.5%, #604a30 49.8% 50.2%, #ebd9b6 50.5%); box-shadow:0 30px 38px rgba(0,0,0,.62), inset 0 0 18px rgba(102,62,22,.13); }
+  .ending-pages::before{ content:''; position:absolute; inset:0; opacity:.18; background:repeating-linear-gradient(0deg, transparent 0 5px, rgba(105,69,25,.35) 6px 7px); }
+  .ending-pages::after{ content:''; position:absolute; z-index:1; top:0; bottom:0; left:50%; width:18px; background:linear-gradient(90deg, rgba(30,17,4,.52), rgba(255,237,199,.13), rgba(30,17,4,.5)); box-shadow:-7px 0 12px rgba(0,0,0,.16), 7px 0 12px rgba(0,0,0,.16); }
+  .ending-cover{
+    position:absolute; inset:0; z-index:2; overflow:hidden; border-radius:5px 8px 8px 5px;
+    transform-origin:0% 50%; transform:rotateY(-178deg) translateZ(2px);
+    background:linear-gradient(130deg, #1c1225, #51345c 48%, #25152e);
+    box-shadow:inset 3px 0 rgba(255,224,166,.13), inset -5px 0 rgba(0,0,0,.3), 7px 8px 8px rgba(0,0,0,.27);
+  }
+  .ending-cover::before{ content:''; position:absolute; inset:10px; border:1px solid rgba(231,199,126,.32); border-radius:3px; }
+  .ending-cover span{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#e7c77e; font-family:var(--display); font-size:clamp(25px, 5vw, 39px); font-style:italic; }
+  .ending-ribbon{ position:absolute; z-index:3; top:-10px; right:22%; width:19px; height:88px; background:linear-gradient(90deg,#6c3340,#c4776d,#68313e); box-shadow:2px 3px 5px rgba(0,0,0,.3); }
+  .ending-ribbon::after{ content:''; position:absolute; bottom:-10px; border-left:9.5px solid transparent; border-right:9.5px solid transparent; border-top:10px solid #6b3340; }
+  .ending-message{ position:absolute; z-index:2; bottom:clamp(10vh, 12vh, 108px); opacity:0; font-family:var(--hand); font-size:18px; color:rgba(246,230,195,.8); }
+  #ending-ritual.closing .ending-pages{ animation:pagesGather 1.75s cubic-bezier(.25,.78,.2,1) forwards .22s; }
+  #ending-ritual.closing .ending-book{ animation:bookSettlesClosed 2.3s cubic-bezier(.16,.82,.18,1) forwards; }
+  #ending-ritual.closing .ending-cover{ animation:closeCover 2.3s cubic-bezier(.16,.82,.18,1) forwards .18s; }
+  #ending-ritual.closing .ending-message{ animation:farewellInk 1s ease forwards 3.05s; }
+  #ending-ritual.ready .ending-book{ cursor:pointer; }
+  #ending-ritual.ready .ending-book:focus-visible{ outline:2px solid rgba(231,199,126,.9); outline-offset:14px; border-radius:8px; }
+  #ending-ritual.ready .ending-message::after{ content:' · toca el lomo para volver'; display:block; margin-top:7px; font-size:14px; opacity:.68; }
+  #ending-ritual.reopening .ending-cover{ animation:reopenCover 1.25s cubic-bezier(.22,.8,.2,1) forwards; }
+  #ending-ritual.reopening .ending-pages{ animation:pagesOpen 1.1s ease-out forwards; }
+  #ending-ritual.reopening .ending-message{ animation:messageLeaves .55s ease forwards; }
+  @keyframes closeCover{ 0%{ transform:rotateY(-178deg) translateZ(2px); } 58%{ transform:rotateY(-66deg) translateZ(16px); } 100%{ transform:rotateY(0deg) translateZ(5px); } }
+  @keyframes pagesGather{ 0%{ transform:scaleX(1); filter:brightness(1); } 65%{ transform:scaleX(.965); filter:brightness(.95); } 100%{ transform:scaleX(.94); filter:brightness(.88); } }
+  @keyframes bookSettlesClosed{ 0%{ transform:perspective(1050px) rotateX(49deg) rotateZ(-2deg) translateY(0); } 70%{ transform:perspective(1050px) rotateX(49deg) rotateZ(-2deg) translateY(3px); } 100%{ transform:perspective(1050px) rotateX(49deg) rotateZ(-2deg) translateY(0); } }
+  @keyframes reopenCover{ to{ transform:rotateY(-178deg) translateZ(2px); } }
+  @keyframes pagesOpen{ to{ transform:scaleX(1); filter:brightness(1); } }
+  @keyframes messageLeaves{ to{ opacity:0; } }
+  @keyframes farewellInk{ to{ opacity:1; } }
 
   /* ---------- nav (quiet, not instructional) ---------- */
   #nav{
@@ -606,12 +780,19 @@
     .closing-text{ font-size:14px; margin-top:12px; }
     .hint{ font-size:12px; margin-top:16px; }
     .leaf.cover .names{ font-size:17px; margin-top:12px; }
-    .shelf-books{ gap:11px; height:135px; transform:translateY(-25px); }
+    .shelf-books{ gap:11px; height:135px; transform:translateY(-85px); }
     .shelf-book.current{ width:43px; }
     .shelf-book.future{ width:25px; }
     .shelf-book span{ font-size:12px; }
-    .shelf-label{ bottom:9px; font-size:13px; }
+    .store-book{ bottom:62px; font-size:13px; }
+    .bookmark{ right:13%; top:-9px; scale:.84; transform-origin:top center; }
+    .shelf-unwritten span{ font-size:27px; }
+    .shelf-arriving .shelf-books{ animation-name:booksArePlacedMobile; }
+    .ending-book{ width:88vw; height:190px; }
+    .last-unwritten-leaf{ width:97vw; height:84vh; }
+    .unwritten-words span{ font-size:29px; }
   }
+  @keyframes booksArePlacedMobile{ from{ opacity:0; transform:translateY(-112px); } to{ opacity:1; transform:translateY(-85px); } }
 
   @media (prefers-reduced-motion: reduce){
     *{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -619,6 +800,31 @@
 </style>
 </head>
 <body>
+
+<button id="opening-ritual" type="button" aria-label="Abrir nuestra historia">
+  <span class="ritual-light" aria-hidden="true"></span>
+  <span class="closed-book" aria-hidden="true">
+    <span class="closed-pages"></span>
+    <span class="closed-ribbon"></span>
+    <span class="closed-cover"><span>Nuestra Historia</span><small>Volumen I</small></span>
+  </span>
+  <span class="ritual-invitation">toca para abrirlo</span>
+</button>
+
+<div id="ending-ritual" hidden aria-live="polite">
+  <div class="ending-book" role="button" tabindex="0" aria-label="Abrir el libro y volver al principio">
+    <div class="ending-pages"></div>
+    <div class="ending-ribbon"></div>
+    <div class="ending-cover"><span>Nuestra Historia</span></div>
+  </div>
+  <div class="ending-message">guardado hasta la próxima página</div>
+</div>
+
+<div id="shelf-transition" hidden aria-hidden="true">
+  <div class="last-unwritten-leaf">
+    <div class="unwritten-words"><span>La próxima página...</span><small>todavía nos está esperando.</small></div>
+  </div>
+</div>
 
 <div id="stars"></div>
 <div id="ambient-light"><span class="glow glow-amber"></span><span class="glow glow-moon"></span></div>
@@ -638,7 +844,7 @@
 
   <!-- Spread 1: Cover · Prólogo -->
   <div class="spread" style="--tilt:-0.3deg;">
-    <div class="leaf cover pat-sparkle">
+    <div class="leaf cover pat-sparkle paper-linen">
       <div class="margin-note" style="top:37px; left:42px; transform:rotate(-8deg);">guárdalo aquí</div>
       <div class="ribbon"></div>
       <div class="doodle sparkle" style="top:14px; left:16px; width:22px; height:22px; transform:rotate(-10deg);">
@@ -659,7 +865,7 @@
       <div class="hint">cuando quieras, hay más</div>
     </div>
     <div class="gutter"></div>
-    <div class="leaf pat-dot">
+    <div class="leaf pat-dot paper-starlit">
       <div class="corner-fold"></div>
       <div class="doodle heart" style="bottom:16px; left:18px; width:22px; height:22px; transform:rotate(-8deg);">
         <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-5.2-10-9.5C.5 8 2 4 5.5 4c2 0 3.3 1.1 4 2.2C10.2 5.1 11.5 4 13.5 4 17 4 18.5 8 20 11.5 16.5 15.8 12 21 12 21z"/></svg>
@@ -677,7 +883,7 @@
 
   <!-- Spread 2: Dos Mundos · El Idioma Que Creamos -->
   <div class="spread" style="--tilt:0.2deg;">
-    <div class="leaf pat-star">
+    <div class="leaf pat-star paper-moon">
       <div class="doodle star" style="top:14px; right:14px; width:22px; height:22px; transform:rotate(-12deg);">
         <svg viewBox="0 0 24 24"><path d="M12 2 L14.7 8.6 L22 9.3 L16.5 14.1 L18.2 21.3 L12 17.3 L5.8 21.3 L7.5 14.1 L2 9.3 L9.3 8.6 Z"/></svg>
       </div>
@@ -691,7 +897,7 @@
       <p style="font-style:italic;">Eso todavía no se siente como suerte. Se siente como algo que elegimos, una y otra vez, durante tres meses seguidos.</p>
     </div>
     <div class="gutter"></div>
-    <div class="leaf pat-heart">
+    <div class="leaf pat-heart paper-rose">
       <div class="margin-note" style="bottom:27px; right:22px; transform:rotate(4deg);">solo nuestro</div>
       <div class="sticker" style="top:14px; right:12px; transform:rotate(7deg);">
         <div class="sticker-tape"></div>
@@ -721,7 +927,7 @@
 
   <!-- Spread 3: Las Pequeñas Cosas · Lo Que Amarte Me Ha Enseñado -->
   <div class="spread" style="--tilt:-0.22deg;">
-    <div class="leaf pat-heart dense">
+    <div class="leaf pat-heart dense paper-honey">
       <div class="pressed-flower" style="bottom:21px; left:26px;"></div>
       <div class="coffee-stain" style="top:31px; right:38px;"></div>
       <div class="sticker" style="top:12px; right:14px; transform:rotate(-6deg);">
@@ -745,7 +951,7 @@
       <p class="reveal-line">O de que lo primero que preguntas, cada mañana, es si tu niño durmió bien.</p>
     </div>
     <div class="gutter"></div>
-    <div class="leaf pat-dot">
+    <div class="leaf pat-dot paper-olive">
       <div class="doodle star" style="bottom:14px; left:16px; width:20px; height:20px; transform:rotate(-14deg);">
         <svg viewBox="0 0 24 24"><path d="M12 2 L14.7 8.6 L22 9.3 L16.5 14.1 L18.2 21.3 L12 17.3 L5.8 21.3 L7.5 14.1 L2 9.3 L9.3 8.6 Z"/></svg>
       </div>
@@ -762,7 +968,8 @@
 
   <!-- Spread 4: Hogar · Si Pudiera Congelar Un Momento -->
   <div class="spread" style="--tilt:0.16deg;">
-    <div class="leaf pat-sparkle">
+    <div class="bookmark" aria-hidden="true"></div>
+    <div class="leaf pat-sparkle paper-honey">
       <div class="margin-note" style="top:36px; left:32px; transform:rotate(-5deg);">me acuerdo de esto</div>
       <div class="doodle heart" style="top:12px; right:16px; width:20px; height:20px; transform:rotate(8deg);">
         <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-5.2-10-9.5C.5 8 2 4 5.5 4c2 0 3.3 1.1 4 2.2C10.2 5.1 11.5 4 13.5 4 17 4 18.5 8 20 11.5 16.5 15.8 12 21 12 21z"/></svg>
@@ -777,7 +984,7 @@
       <p class="sub">— Volumen 0, si alguna vez lo buscas</p>
     </div>
     <div class="gutter"></div>
-    <div class="leaf pat-star">
+    <div class="leaf pat-star paper-moon">
       <div class="tape" style="top:-6px; left:30px; transform:rotate(-5deg);"></div>
       <div class="sticker" style="top:10px; right:12px; transform:rotate(8deg);">
         <div class="sticker-tape"></div>
@@ -802,9 +1009,9 @@
 
   <!-- Spread 5: Lo Que Sonaba (video across the whole spread) -->
   <div class="spread unique" style="--tilt:-0.18deg;">
-    <div class="leaf pat-sparkle"></div>
+    <div class="leaf pat-sparkle paper-starlit"></div>
     <div class="gutter"></div>
-    <div class="leaf pat-sparkle"></div>
+    <div class="leaf pat-sparkle paper-starlit"></div>
     <div class="centerfold cinema">
       <div class="tape" style="top:2px; left:38%; transform:rotate(-3deg);"></div>
       <div class="doodle sparkle" style="top:8%; left:8%; width:18px; height:18px; transform:rotate(-8deg);">
@@ -826,7 +1033,7 @@
 
   <!-- Spread 6: Mañana · Epílogo -->
   <div class="spread" style="--tilt:0.14deg;">
-    <div class="leaf pat-dot">
+    <div class="leaf pat-dot paper-sage">
       <div class="pressed-flower" style="top:28px; left:25px; transform:rotate(-14deg) scale(.78);"></div>
       <div class="doodle star" style="top:12px; right:16px; width:18px; height:18px; transform:rotate(-10deg);">
         <svg viewBox="0 0 24 24"><path d="M12 2 L14.7 8.6 L22 9.3 L16.5 14.1 L18.2 21.3 L12 17.3 L5.8 21.3 L7.5 14.1 L2 9.3 L9.3 8.6 Z"/></svg>
@@ -846,7 +1053,7 @@
       </ul>
     </div>
     <div class="gutter"></div>
-    <div class="leaf final pat-sparkle">
+    <div class="leaf final pat-sparkle paper-letter">
       <div class="doodle sparkle" style="top:14px; left:16px; width:18px; height:18px; transform:rotate(10deg);">
         <svg viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg>
       </div>
@@ -866,6 +1073,7 @@
     <div class="gutter"></div>
     <div class="leaf closing"></div>
     <div class="shelf-scene" aria-hidden="true"></div>
+    <div class="shelf-unwritten" aria-hidden="true"><span>La próxima página...</span><small>todavía nos está esperando.</small></div>
     <div class="centerfold">
       <div class="shelf-books" aria-label="Nuestra colección de historias">
         <div class="shelf-book future"><span>Volumen II</span></div>
@@ -873,7 +1081,7 @@
         <div class="shelf-book future"><span>Por escribir</span></div>
         <div class="shelf-book future"><span>Algún día</span></div>
       </div>
-      <div class="shelf-label">la próxima página... la escribimos nosotros</div>
+      <button class="store-book" id="store-book" type="button">la próxima página... la escribimos nosotros</button>
     </div>
   </div>
 
@@ -892,6 +1100,110 @@
 <script>
 (function(){
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ritual = document.getElementById('opening-ritual');
+  var ritualSeen = false;
+
+  try { ritualSeen = window.sessionStorage.getItem('living-book-opened') === 'true'; } catch(e) {}
+
+  function wakeBook(){
+    document.body.classList.add('book-awake');
+    window.dispatchEvent(new Event('livingbookopen'));
+  }
+
+  function openRitual(){
+    if(!ritual || ritual.classList.contains('opening')) return;
+    ritual.classList.add('opening');
+    ritual.disabled = true;
+    try { window.sessionStorage.setItem('living-book-opened', 'true'); } catch(e) {}
+    window.setTimeout(wakeBook, reduceMotion ? 20 : 850);
+  }
+
+  if(ritualSeen){
+    ritual.hidden = true;
+    document.body.classList.add('book-awake');
+  } else if(ritual){
+    ritual.addEventListener('click', openRitual);
+  }
+
+  var endingRitual = document.getElementById('ending-ritual');
+  var endingBook = endingRitual && endingRitual.querySelector('.ending-book');
+  var storeBook = document.getElementById('store-book');
+  var shelfTransition = document.getElementById('shelf-transition');
+
+  function awakenShelf(shelf){
+    if(!shelf || !shelf.classList.contains('shelf') || shelf.dataset.shelfAwake) return;
+    shelf.dataset.shelfAwake = 'true';
+    shelf.classList.add('shelf-arriving');
+  }
+
+  function playShelfArrival(shelf){
+    if(!shelf || !shelf.classList.contains('shelf') || shelf.dataset.shelfAwake) return;
+    if(reduceMotion || !shelfTransition){ shelf.style.opacity = '1'; awakenShelf(shelf); return; }
+    finaleBusy = true;
+    shelfTransition.hidden = false;
+    // The opaque transition is now above it; only now may the shelf exist visually.
+    shelf.style.opacity = '1';
+    requestAnimationFrame(function(){
+      shelfTransition.classList.add('show', 'turning');
+      window.setTimeout(function(){
+        shelfTransition.classList.remove('turning');
+        shelfTransition.classList.add('revealing');
+        window.setTimeout(function(){
+          shelfTransition.classList.remove('show', 'revealing');
+          shelfTransition.hidden = true;
+          awakenShelf(shelf);
+          finaleBusy = false;
+        }, 620);
+      }, 1780);
+    });
+  }
+
+  function storeTheBook(){
+    if(!endingRitual || !endingRitual.hidden) return;
+    if(storeBook) storeBook.disabled = true;
+    endingRitual.hidden = false;
+    requestAnimationFrame(function(){
+      endingRitual.classList.add('show');
+      window.setTimeout(function(){
+        endingRitual.classList.add('closing');
+        // The invitation only appears once the cover has settled and the farewell ink is readable.
+        window.setTimeout(function(){ endingRitual.classList.add('ready'); }, reduceMotion ? 20 : 4200);
+      }, reduceMotion ? 10 : 850);
+    });
+  }
+
+  function restartStory(){
+    if(!endingRitual || !endingRitual.classList.contains('ready') || endingRitual.classList.contains('reopening')) return;
+    endingRitual.classList.add('reopening');
+    window.setTimeout(function(){
+      endingRitual.hidden = true;
+      endingRitual.classList.remove('show', 'closing', 'ready', 'reopening');
+      if(storeBook) storeBook.disabled = false;
+      if(shelfTransition){
+        shelfTransition.classList.remove('show', 'turning', 'revealing');
+        shelfTransition.hidden = true;
+      }
+      pages.forEach(function(spread){
+        spread.classList.remove('active', 'shelf-arriving');
+        if(spread.classList.contains('shelf')){
+          delete spread.dataset.shelfAwake;
+          spread.style.opacity = '0';
+        }
+      });
+      current = 0;
+      busy = false;
+      finaleBusy = false;
+      initPages();
+    }, reduceMotion ? 20 : 1260);
+  }
+
+  if(storeBook) storeBook.addEventListener('click', storeTheBook);
+  if(endingBook){
+    endingBook.addEventListener('click', restartStory);
+    endingBook.addEventListener('keydown', function(event){
+      if(event.key === 'Enter' || event.key === ' '){ event.preventDefault(); restartStory(); }
+    });
+  }
 
   // ---- ambient stars, each with its own irregular rhythm ----
   var starsEl = document.getElementById('stars');
@@ -1024,6 +1336,7 @@
   var progress = document.getElementById('progress');
   var dotsEl = document.getElementById('nav-dots');
   var busy = false;
+  var finaleBusy = false;
   var mobileBook = window.matchMedia('(max-width: 700px)').matches;
   var mobileUnits = [];
 
@@ -1060,6 +1373,10 @@
   }
 
   function initPages(){
+    if(!document.body.classList.contains('book-awake')){
+      window.addEventListener('livingbookopen', initPages, {once:true});
+      return;
+    }
     if(mobileBook){ initMobilePages(); return; }
     pages.forEach(function(el){
       el.style.setProperty('--spin', '0deg');
@@ -1114,7 +1431,7 @@
   }
 
   function goMobile(direction){
-    if(busy) return;
+    if(busy || finaleBusy) return;
     var target = current + direction;
     if(target < 0 || target >= mobileUnits.length) return;
     busy = true;
@@ -1135,7 +1452,7 @@
     if(direction > 0){
       incoming.style.setProperty('--spin', '0deg');
       incoming.style.setProperty('--fold', '0');
-      incoming.style.opacity = '1';
+      incoming.style.opacity = incoming.classList.contains('shelf') ? '0' : '1';
       incoming.style.zIndex = '1';
       incoming.style.pointerEvents = 'none';
       revealMobileUnit(incomingUnit);
@@ -1150,6 +1467,7 @@
         outgoing.style.setProperty('--fold', '0');
         incoming.style.zIndex = '2';
         incoming.style.pointerEvents = 'auto';
+        playShelfArrival(incoming);
         busy = false;
       });
     } else {
@@ -1175,7 +1493,7 @@
 
   function goNext(){
     if(mobileBook){ goMobile(1); return; }
-    if(busy || current >= pages.length - 1) return;
+    if(busy || finaleBusy || current >= pages.length - 1) return;
     busy = true;
     var outgoing = pages[current];
     var target = current + 1;
@@ -1183,7 +1501,7 @@
 
     incoming.style.setProperty('--spin', '0deg');
     incoming.style.setProperty('--fold', '0');
-    incoming.style.opacity = '1';
+    incoming.style.opacity = incoming.classList.contains('shelf') ? '0' : '1';
     incoming.style.zIndex = '1';
     incoming.style.pointerEvents = 'none';
     incoming.classList.add('active');
@@ -1202,13 +1520,14 @@
       outgoing.style.setProperty('--fold', '0');
       incoming.style.zIndex = '2';
       incoming.style.pointerEvents = 'auto';
+      playShelfArrival(incoming);
       busy = false;
     });
   }
 
   function goPrev(){
     if(mobileBook){ goMobile(-1); return; }
-    if(busy || current <= 0) return;
+    if(busy || finaleBusy || current <= 0) return;
     busy = true;
     var currentEl = pages[current];
     var target = current - 1;
