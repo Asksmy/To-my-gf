@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#171a38">
+<title>Flores amarillas para Luisa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  /* Escena fija: atardecer violeta con flores amarillas (colores complementarios) */
+  :root{
+    --ink:#171a38; --dusk:#2a2a5b; --violet:#57498a; --rose:#c98ea1; --peach:#f2bda4;
+    --petal:#ffd23f; --petal-light:#fff0a8;
+    --text:#fff8e6; --text-soft:rgba(255,248,230,.76);
+    --gh:clamp(200px,43vh,460px);
+    --serif:'Young Serif','Iowan Old Style','Palatino Linotype',Georgia,serif;
+    --sans:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    color-scheme:dark;
+  }
+  @supports (height:1svh){ :root{ --gh:clamp(200px,43svh,460px); } }
+  :root{
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *,*::before,*::after{ box-sizing:inherit; }
+  html{ height:100%; scroll-padding-top:env(safe-area-inset-top,0px); background:var(--ink); }
+  body{
+    margin:0; height:100%; overflow:hidden; background:var(--ink); color:var(--text);
+    font-family:var(--sans); -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Escena ---------- */
+  .scene{ position:fixed; inset:0; overflow:hidden; background:var(--ink); }
+  .sky{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 22% at 50% calc(100% - var(--gh)*.63), rgba(255,222,160,.5), rgba(255,222,160,0) 72%),
+      linear-gradient(180deg,
+        var(--ink) 0%, var(--dusk) 30%,
+        var(--violet) calc(100% - var(--gh)*1.05),
+        var(--rose) calc(100% - var(--gh)*.8),
+        var(--peach) calc(100% - var(--gh)*.63),
+        var(--peach) 100%);
+  }
+  .stars i{ position:absolute; border-radius:50%; background:#fff8e6; }
+  .garden{ position:absolute; left:0; right:0; bottom:0; height:var(--gh); touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  #gsvg{ display:block; width:100%; height:100%; }
+  .layer{ transition:opacity .9s ease; }
+  .seed{ transition:opacity 1.4s ease; }
+  .seed.gone{ opacity:0; }
+  .seed-glow{ transform-box:fill-box; transform-origin:center; animation:pulse 3s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ transform:scale(.8); opacity:.7; } 50%{ transform:scale(1.15); opacity:1; } }
+  #fx{ position:absolute; inset:0; pointer-events:none; }
+
+  /* ---------- Texto ---------- */
+  .ui{ position:fixed; inset:0; pointer-events:none; }
+  .pages{ position:absolute; left:0; right:0; top:0; bottom:var(--gh); }
+  .page{
+    position:absolute; inset:0; display:flex; overflow-y:auto; scrollbar-width:none; outline:none;
+    padding:calc(env(safe-area-inset-top,0px) + 64px) 24px 8px;
+    opacity:0; visibility:hidden;
+    transition:opacity .9s ease, visibility 0s linear .9s;
+  }
+  .page::-webkit-scrollbar{ display:none; }
+  .page.is-active{ opacity:1; visibility:visible; pointer-events:auto; transition:opacity 1.2s ease .6s, visibility 0s; }
+  .inner{
+    margin:auto; width:100%; max-width:32rem; text-align:center;
+    display:flex; flex-direction:column; align-items:center; gap:1.15rem;
+  }
+  .stack{ display:grid; }
+  .step{
+    grid-area:1/1; align-self:center; display:flex; flex-direction:column; align-items:center; gap:1.15rem;
+    transition:opacity 1.4s ease, visibility 0s;
+  }
+  .step.hide{ opacity:0; visibility:hidden; pointer-events:none; transition:opacity 1.4s ease, visibility 0s linear 1.4s; }
+
+  .title{
+    font-family:var(--serif); font-weight:400; margin:0;
+    font-size:clamp(2.6rem,11.5vw,4.3rem); line-height:1.05; letter-spacing:-.012em;
+    text-wrap:balance; text-shadow:0 0 42px rgba(255,210,63,.28);
+  }
+  .line{
+    font-family:var(--serif); margin:0; max-width:30ch; text-wrap:pretty;
+    font-size:clamp(1.12rem,4.6vw,1.5rem); line-height:1.55;
+  }
+  .final{
+    font-family:var(--serif); font-weight:400; margin:0; color:var(--petal-light); text-wrap:balance;
+    font-size:clamp(1.9rem,8vw,3.1rem); line-height:1.12; text-shadow:0 0 38px rgba(255,210,63,.35);
+  }
+  .sign{ font-family:var(--serif); font-size:1.15rem; margin:.1rem 0 0; color:var(--petal); }
+  .hint{ font:400 .92rem/1.5 var(--sans); color:var(--text-soft); margin:0; max-width:30ch; }
+  .actions{ display:flex; flex-direction:column; align-items:center; gap:.9rem; margin-top:.4rem; }
+
+  .rv{ opacity:0; transition:opacity 1.6s ease; }
+  .rv.in{ opacity:1; }
+
+  .btn{
+    font:700 1rem/1 var(--sans); min-height:52px; padding:1rem 1.7rem; border:0; border-radius:999px;
+    background:var(--petal); color:#2a1a05; cursor:pointer;
+    box-shadow:0 10px 30px -10px rgba(255,210,63,.6);
+  }
+  .btn.rv{ transition:opacity 1.6s ease, transform .25s ease, box-shadow .25s ease, background .25s ease; }
+  .btn:hover{ transform:translateY(-1px); box-shadow:0 14px 34px -10px rgba(255,210,63,.75); }
+  .btn:active{ transform:scale(.98); }
+  .btn:disabled{ cursor:default; pointer-events:none; }
+  .btn-quiet{ background:transparent; color:var(--text); border:1px solid rgba(255,248,230,.38); box-shadow:none; }
+  .btn-quiet:hover{ background:rgba(255,248,230,.1); box-shadow:none; }
+
+  .sound{
+    position:absolute; top:calc(env(safe-area-inset-top,0px) + 12px); right:calc(env(safe-area-inset-right,0px) + 12px);
+    width:46px; height:46px; padding:0; display:grid; place-items:center; cursor:pointer; pointer-events:auto;
+    border-radius:50%; border:1px solid rgba(255,248,230,.3); background:rgba(23,26,56,.35); color:var(--text);
+    transition:background .25s ease;
+  }
+  .sound:hover{ background:rgba(255,248,230,.14); }
+  .sound svg{ width:22px; height:22px; }
+  .sound[data-state="on"] .x{ display:none; }
+  .sound[data-state="off"] .w{ display:none; }
+
+  :focus-visible{ outline:3px solid var(--petal-light); outline-offset:3px; }
+  .page:focus-visible{ outline:none; }
+
+  @media (max-height:720px){
+    .line{ font-size:1.08rem; line-height:1.5; }
+    .inner,.step{ gap:.9rem; }
+    .final{ font-size:clamp(1.7rem,7vw,2.4rem); }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rv,.btn.rv,.page,.page.is-active,.step,.step.hide,.layer,.seed{ transition-duration:.01s !important; transition-delay:0s !important; }
+    .seed-glow{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scene" aria-hidden="true">
+  <div class="sky"></div>
+  <div class="stars" id="stars"></div>
+  <div class="garden" id="garden">
+    <svg id="gsvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet"></svg>
+  </div>
+  <canvas id="fx"></canvas>
+</div>
+
+<main class="ui">
+  <button class="sound" id="sound" type="button" data-state="off" aria-label="Activar la música">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor" stroke="none"/>
+      <path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>
+      <path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/>
+    </svg>
+  </button>
+
+  <div class="pages">
+
+    <!-- Pantalla 1 -->
+    <section class="page is-active" id="p1" aria-labelledby="t1" tabindex="-1">
+      <div class="inner">
+        <h1 class="title rv" id="t1">Para ti, mi niña</h1>
+        <p class="line rv" id="b1">Hoy es 21 de septiembre, el día de las flores amarillas. Preparé algo pequeño, para que lo veas sin prisa.</p>
+        <div class="actions">
+          <button class="btn rv" id="go1" type="button" disabled>Sembrar la primera flor</button>
+          <p class="hint rv" id="hint1">Tiene música suave. Puedes silenciarla arriba a la derecha.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pantalla 2 -->
+    <section class="page" id="p2" aria-label="Un jardín que crece" tabindex="-1">
+      <div class="inner">
+        <p class="line rv" id="l21">Las flores amarillas no hacen ruido.</p>
+        <p class="line rv" id="l22">Crecen despacio, buscan la luz y, cuando abren, le dan color a todo lo que tienen cerca.</p>
+        <p class="line rv" id="l23">Así llegaste tú a mi vida: sin hacer ruido, y aun así lo iluminaste todo.</p>
+        <div class="actions">
+          <button class="btn rv" id="go2" type="button" disabled>Seguir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pantalla 3 -->
+    <section class="page" id="p3" aria-labelledby="t3" tabindex="-1">
+      <div class="inner stack">
+        <div class="step" id="s3a">
+          <p class="line rv" id="l31">Gracias por ser mi calma, mi risa y mi lugar favorito.</p>
+          <p class="line rv" id="l32">Ojalá siempre tengas algo amarillo cerca que te recuerde lo mucho que te amo.</p>
+        </div>
+        <div class="step hide" id="s3b">
+          <h1 class="final rv" id="t3">Feliz día de las flores amarillas, Princesa.</h1>
+          <p class="sign rv" id="sg">Con todo mi cariño, Steven</p>
+          <div class="actions">
+            <p class="hint rv" id="hint3">Toca el jardín para plantar más flores.</p>
+            <button class="btn btn-quiet rv" id="again" type="button" disabled>Volver a empezar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+(() => {
+'use strict';
+
+/* ================= Utilidades ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const K = reduce ? 0.25 : 1;                       // escala de tiempo (más rápido si hay movimiento reducido)
+const D = ms => ms * K;
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const rng = seed => () => {                        // aleatorio repetible
+  seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+  let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296;
+};
+const el = (tag, attrs, parent) => {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+};
+const timers = new Set();
+const later = (ms, fn) => { const id = setTimeout(() => { timers.delete(id); fn(); }, ms * K); timers.add(id); return id; };
+const stopTimers = () => { timers.forEach(clearTimeout); timers.clear(); };
+const anim = (n, kf, o) => n.animate ? n.animate(kf, Object.assign({ fill: 'both' }, o)) : null;
+const origin = n => { n.style.transformOrigin = '0 0'; return n; };
+
+/* ================= Música (sintetizada, sin archivos) ================= */
+const Music = (() => {
+  let ctx, master, bus, padBus, started = false, muted = false, timer = 0, nextT = 0, idx = 0, lastChime = 0;
+  const btn = $('#sound');
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const BEAT = 0.95, BEATS = 8, LEVEL = 0.85;
+  // Do maj7 · La m7 · Fa maj7 · Sol 6  (progresión suave y luminosa)
+  const CH = [
+    { pad: [48, 55, 59, 64], mel: [[0, 76], [1.5, 79], [3, 83], [4.5, 79], [6, 76]] },
+    { pad: [45, 52, 55, 60], mel: [[0, 72], [1.5, 76], [3, 79], [4.5, 81], [6, 79]] },
+    { pad: [41, 48, 52, 57], mel: [[0, 77], [1.5, 81], [3, 76], [4.5, 72], [6, 74]] },
+    { pad: [43, 50, 59, 64], mel: [[0, 74], [1.5, 79], [3, 83], [4.5, 79], [6, 74]] }
+  ];
+
+  function ui() {
+    const on = started && !muted;
+    btn.dataset.state = on ? 'on' : 'off';
+    btn.setAttribute('aria-label', on ? 'Silenciar la música' : 'Activar la música');
+  }
+  function impulse(sec, decay) {
+    const len = Math.floor(ctx.sampleRate * sec), buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const d = buf.getChannelData(c);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+    }
+    return buf;
+  }
+  function init() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 0;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
+    master.connect(comp); comp.connect(ctx.destination);
+    bus = ctx.createGain();
+    const dry = ctx.createGain(); dry.gain.value = 0.8; bus.connect(dry); dry.connect(master);
+    const conv = ctx.createConvolver(); conv.buffer = impulse(3.6, 2.6);
+    const wet = ctx.createGain(); wet.gain.value = 0.55; bus.connect(conv); conv.connect(wet); wet.connect(master);
+    padBus = ctx.createGain();
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1000; lp.Q.value = 0.3;
+    padBus.connect(lp); lp.connect(bus);
+    return true;
+  }
+  function pluck(t, f, vel, dec) {              // sonido tipo cajita de música
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vel, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+    g.connect(bus);
+    [[1, 1], [2, 0.3], [3.01, 0.08]].forEach(([m, a]) => {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f * m;
+      const p = ctx.createGain(); p.gain.value = a;
+      o.connect(p); p.connect(g);
+      o.start(t); o.stop(t + dec + 0.1);
+    });
+  }
+  function pad(t, notes, dur) {
+    notes.forEach((m, i) => {
+      [-6, 6].forEach(det => {
+        const o = ctx.createOscillator(); o.type = i % 2 ? 'sine' : 'triangle';
+        o.frequency.value = hz(m); o.detune.value = det;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(0.017, t + 2.6);
+        g.gain.setValueAtTime(0.017, t + dur);
+        g.gain.linearRampToValueAtTime(0, t + dur + 2.8);
+        o.connect(g); g.connect(padBus);
+        o.start(t); o.stop(t + dur + 3);
+      });
+    });
+  }
+  function tick() {
+    if (!ctx || ctx.state !== 'running') return;
+    const dur = BEAT * BEATS;
+    if (nextT < ctx.currentTime) nextT = ctx.currentTime + 0.15;
+    while (nextT < ctx.currentTime + 2.5) {
+      const c = CH[idx % CH.length], alt = Math.floor(idx / CH.length) % 2;
+      const pitches = c.mel.map(n => n[1]); if (alt) pitches.reverse();
+      pad(nextT, c.pad, dur);
+      c.mel.forEach(([b], i) => {
+        if (i && Math.random() < 0.12) return;
+        pluck(nextT + b * BEAT + (Math.random() - .5) * 0.04, hz(pitches[i]), 0.085 + Math.random() * 0.03, 3.4);
+      });
+      pluck(nextT, hz(c.pad[0] + 12), 0.05, 4.5);
+      nextT += dur; idx++;
+    }
+  }
+  function start() {
+    if (started) return;
+    try {
+      if (!init()) return;
+      started = true;
+      ctx.resume();
+      master.gain.setValueAtTime(0, ctx.currentTime);
+      master.gain.linearRampToValueAtTime(muted ? 0 : LEVEL, ctx.currentTime + 4);
+      nextT = ctx.currentTime + 0.2;
+      tick(); timer = setInterval(tick, 500);
+    } catch (e) { started = false; }
+    ui();
+  }
+  function toggle() {
+    if (!started) { muted = false; start(); return; }
+    muted = !muted;
+    const t = ctx.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(master.gain.value, t);
+    master.gain.linearRampToValueAtTime(muted ? 0 : LEVEL, t + 0.6);
+    ui();
+  }
+  function chime() {                              // campanita suave cuando una flor abre
+    if (!started || muted || !ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    if (now - lastChime < 0.35) return;
+    lastChime = now;
+    const pool = [84, 88, 91, 93, 96];
+    pluck(now + 0.02, hz(pool[Math.floor(Math.random() * pool.length)]), 0.045, 2.6);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend(); else ctx.resume();
+  });
+  btn.addEventListener('click', toggle);
+  return { start, chime };
+})();
+
+/* ================= Jardín (SVG) ================= */
+const Garden = (() => {
+  const svg = $('#gsvg'), host = $('#garden');
+  let W = 0, H = 0, defs, layers = [], seed, planted = [], swaying = 0, seedGone = false;
+  const MAX_SWAY = 30;
+  // Tres planos de profundidad: fondo, medio y frente
+  const LAYER = [
+    { scale: .62, base: [.62, .67], h: [.13, .27], stem: '#4b8a70', leaf: '#3c7862' },
+    { scale: .82, base: [.75, .80], h: [.28, .50], stem: '#5f9f74', leaf: '#4a8a62' },
+    { scale: 1.0, base: [.95, .96], h: [.45, .80], stem: '#7ab77f', leaf: '#58a06a' }
+  ];
+  // Variantes de amarillo: [fondo base, fondo punta, frente base, frente punta]
+  const PET = [
+    ['#f2a20c', '#ffd23f', '#ffc21f', '#fff0a8'],
+    ['#f5b800', '#ffe45c', '#ffd21f', '#fff6b0'],
+    ['#ee8f0a', '#ffc22e', '#ffb51f', '#ffe17a']
+  ];
+  const PP = 'M0 0 C.55 -.25 .45 -.82 0 -1 C-.45 -.82 -.55 -.25 0 0Z';   // pétalo puntiagudo
+  const PR = 'M0 0 C-.75 -.25 -.85 -.95 0 -1 C.85 -.95 .75 -.25 0 0Z';   // pétalo redondo
+
+  function grad(id, stops, radial) {
+    const g = el(radial ? 'radialGradient' : 'linearGradient',
+      radial ? Object.assign({ id }, radial) : { id, x1: 0, y1: 1, x2: 0, y2: 0 }, defs);
+    stops.forEach(([o, c, a]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a == null ? 1 : a }, g));
+  }
+  function hillPath(base, amp, f1, f2, p1, p2) {
+    const step = 12, pts = [];
+    for (let x = -step; x <= W + step; x += step) {
+      const y = H * base + H * amp * (Math.sin(x / W * f1 * Math.PI * 2 + p1) * .65 + Math.sin(x / W * f2 * Math.PI * 2 + p2) * .35);
+      pts.push(`${x} ${y.toFixed(1)}`);
+    }
+    return `M${-step} ${H} L${pts.join(' L')} L${W + step} ${H} Z`;
+  }
+  function grass(parent) {
+    const r = rng(77), n = Math.round(W / 7), y0 = H * .945;
+    let a = '', b = '';
+    for (let i = 0; i < n; i++) {
+      const x = r() * W, h = H * (.03 + r() * .06), l = (r() - .5) * h * .9;
+      const seg = `M${x.toFixed(1)} ${y0.toFixed(1)} Q${(x + l * .3).toFixed(1)} ${(y0 - h * .6).toFixed(1)} ${(x + l).toFixed(1)} ${(y0 - h).toFixed(1)}`;
+      if (i % 2) a += seg; else b += seg;
+    }
+    el('path', { d: a, fill: 'none', stroke: '#1a3a44', 'stroke-width': 1.8, 'stroke-linecap': 'round' }, parent);
+    el('path', { d: b, fill: 'none', stroke: '#0d2229', 'stroke-width': 1.8, 'stroke-linecap': 'round' }, parent);
+  }
+
+  function build() {
+    W = Math.round(host.clientWidth); H = Math.round(host.clientHeight);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.textContent = '';
+    defs = el('defs', {}, svg);
+    PET.forEach((p, i) => {
+      grad('pb' + i, [[0, p[0]], [1, p[1]]]);
+      grad('pf' + i, [[0, p[2]], [1, p[3]]]);
+    });
+    grad('gc', [[0, '#b5712a'], [.55, '#6b3712'], [1, '#40200a']], { cx: .4, cy: .35, r: .75 });
+    grad('gb', [[0, '#e8c43a'], [1, '#b48a0c']], { cx: .4, cy: .35, r: .75 });
+    grad('gs', [[0, '#ffec96', 1], [.35, '#ffd65a', .5], [1, '#ffc83c', 0]], { cx: .5, cy: .5, r: .5 });
+    grad('gg', [[0, '#ffd23f', .34], [1, '#ffd23f', 0]], { cx: .5, cy: .5, r: .5 });
+    [['hb', '#3d4384', '#2a3060'], ['hm', '#24505f', '#1a3b49'], ['hf', '#1a3c47', '#132f39']].forEach(([id, a, b]) => {
+      const g = el('linearGradient', { id, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+      el('stop', { offset: 0, 'stop-color': a }, g); el('stop', { offset: 1, 'stop-color': b }, g);
+    });
+
+    el('path', { d: hillPath(.41, .035, 1.1, 2.3, .6, 1.9), fill: 'url(#hb)' }, svg);
+    layers[0] = el('g', { class: 'layer' }, svg);
+    el('path', { d: hillPath(.575, .025, 1.4, 2.9, 2.2, .4), fill: 'url(#hm)' }, svg);
+    layers[1] = el('g', { class: 'layer' }, svg);
+    el('path', { d: hillPath(.69, .02, .9, 2.1, 4.1, 1.3), fill: 'url(#hf)' }, svg);
+    layers[2] = el('g', { class: 'layer' }, svg);
+    el('path', { d: hillPath(.925, .008, 3, 6, .3, 1.1), fill: '#0f252d' }, svg);
+    grass(svg);
+
+    seed = el('g', { class: 'seed' + (seedGone ? ' gone' : ''), transform: `translate(${(W / 2).toFixed(1)} ${(H * .945).toFixed(1)})` }, svg);
+    el('circle', { r: 26, fill: 'url(#gs)', class: 'seed-glow' }, seed);
+    el('circle', { r: 3.6, fill: '#ffe9a0' }, seed);
+  }
+
+  function spec(i, o = {}) {
+    const r = rng(9100 + i * 131);
+    const pat = [2, 1, 2, 0, 1, 2, 0, 1, 2, 1, 0, 2];
+    const layer = o.layer != null ? o.layer : (i === 0 ? 2 : pat[i % pat.length]);
+    const L = LAYER[layer];
+    return {
+      i, layer,
+      xf: o.xf != null ? o.xf : (i === 0 ? .5 : (.5 + i * .6180339) % 1),
+      by: r(),
+      hf: i === 0 ? .66 : lerp(L.h[0], L.h[1], r()),
+      rf: i === 0 ? .1 : lerp(.07, .1, r()),
+      lean: i === 0 ? .25 : (r() * 2 - 1) * .95,
+      type: i === 0 ? 'daisy' : ['daisy', 'sun', 'butter', 'daisy', 'butter', 'sun'][Math.floor(r() * 6)],
+      v: i === 0 ? 0 : Math.floor(r() * 3)
+    };
+  }
+
+  function draw(sp, animate, delay) {
+    const L = LAYER[sp.layer], r = rng(5000 + sp.i * 17 + 3);
+    const baseY = H * lerp(L.base[0], L.base[1], sp.by);
+    const R = H * sp.rf * L.scale * (sp.type === 'sun' ? 1.12 : 1);
+    const x = clamp(W * (.05 + .9 * sp.xf), R * 1.2, W - R * 1.2);
+    const stemH = Math.max(H * .1, Math.min(H * sp.hf, baseY - R * 1.35 - 6));
+    const dx = sp.lean * stemH * .16;
+
+    const root = el('g', { transform: `translate(${x.toFixed(1)} ${baseY.toFixed(1)})` }, layers[sp.layer]);
+    const sway = origin(el('g', {}, root));
+
+    // Tallo (se dibuja creciendo)
+    const p = [[0, 0], [-dx * .3, -stemH * .35], [dx * 1.25, -stemH * .7], [dx, -stemH]];
+    const stem = el('path', {
+      d: `M0 0 C${p[1][0].toFixed(1)} ${p[1][1].toFixed(1)} ${p[2][0].toFixed(1)} ${p[2][1].toFixed(1)} ${dx.toFixed(1)} ${(-stemH).toFixed(1)}`,
+      pathLength: 1, fill: 'none', stroke: L.stem, 'stroke-width': Math.max(2, R * .11).toFixed(2),
+      'stroke-linecap': 'round', 'stroke-dasharray': '1 2'
+    }, sway);
+    const at = t => {
+      const u = 1 - t;
+      return [0, 1].map(k => u * u * u * p[0][k] + 3 * u * u * t * p[1][k] + 3 * u * t * t * p[2][k] + t * t * t * p[3][k]);
+    };
+
+    const Ts = D(3400 + stemH * 9);
+    const tb = delay + Ts * .8;
+    if (animate) anim(stem, [{ strokeDashoffset: '1' }, { strokeDashoffset: '0' }], { delay: D(delay), duration: Ts, easing: 'cubic-bezier(.25,.6,.3,1)' });
+
+    // Hojas
+    const ll = clamp(stemH * .2, 14, 44), wl = ll * .26, tilt = Math.atan2(dx, stemH) * 57.3 * .5;
+    const side = r() < .5 ? -1 : 1;
+    [[.30 + r() * .08, side], [.55 + r() * .1, -side]].forEach(([t, s], k) => {
+      const [px, py] = at(t);
+      const g = el('g', { transform: `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(s * (50 + r() * 16) + tilt).toFixed(1)})` }, sway);
+      const leaf = origin(el('path', {
+        d: `M0 0 C${wl.toFixed(1)} ${(-ll * .25).toFixed(1)} ${wl.toFixed(1)} ${(-ll * .75).toFixed(1)} 0 ${(-ll).toFixed(1)} C${(-wl).toFixed(1)} ${(-ll * .75).toFixed(1)} ${(-wl).toFixed(1)} ${(-ll * .25).toFixed(1)} 0 0Z`,
+        fill: L.leaf
+      }, g));
+      if (animate) anim(leaf, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }],
+        { delay: D(delay) + Ts * (k ? .58 : .35), duration: D(1500), easing: 'cubic-bezier(.2,.8,.3,1.15)' });
+    });
+
+    // Cabeza de la flor
+    const ho = el('g', { transform: `translate(${dx.toFixed(1)} ${(-stemH).toFixed(1)}) rotate(${(sp.lean * 9).toFixed(1)})` }, sway);
+    const head = origin(el('g', {}, ho));
+    el('circle', { r: (R * 1.6).toFixed(1), fill: 'url(#gg)' }, head);
+    const cfg = sp.type === 'daisy' ? { n: 12, kx: .46, len: 1, len2: .82, shape: PP, c: .3, cid: 'gc' }
+      : sp.type === 'sun' ? { n: 15, kx: .38, len: 1, len2: .84, shape: PP, c: .44, cid: 'gc' }
+      : { n: 5, kx: .56, len: .95, len2: .8, shape: PR, c: .14, cid: 'gb' };
+    const ring = (len, kx, phase, fill) => {
+      const g = origin(el('g', {}, head));
+      for (let k = 0; k < cfg.n; k++) {
+        const a = k / cfg.n * 360 + phase + (r() - .5) * 5;
+        el('path', { d: cfg.shape, fill, transform: `rotate(${a.toFixed(1)}) scale(${(kx * R).toFixed(2)} ${(len * R).toFixed(2)})` }, g);
+      }
+      return g;
+    };
+    const back = ring(cfg.len, cfg.kx, 0, `url(#pb${sp.v})`);
+    const front = ring(cfg.len2, cfg.kx * .95, 180 / cfg.n, `url(#pf${sp.v})`);
+    const ctr = origin(el('g', {}, head));
+    el('circle', { r: (cfg.c * R).toFixed(1), fill: `url(#${cfg.cid})` }, ctr);
+    if (sp.type === 'sun') {
+      for (let k = 0; k < 9; k++) {
+        const a = k * 2.399963, d = R * .32 * Math.sqrt((k + .5) / 9);
+        el('circle', { cx: (Math.cos(a) * d).toFixed(1), cy: (Math.sin(a) * d).toFixed(1), r: (R * .03).toFixed(2), fill: '#2a1408', opacity: .55 }, ctr);
+      }
+    }
+    if (animate) {
+      anim(head, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { delay: D(tb), duration: D(1100), easing: 'cubic-bezier(.3,.7,.3,1)' });
+      anim(back, [{ transform: 'scale(.08) rotate(-50deg)' }, { transform: 'scale(1) rotate(0deg)' }], { delay: D(tb + 250), duration: D(2800), easing: 'cubic-bezier(.2,.75,.25,1)' });
+      anim(front, [{ transform: 'scale(.05) rotate(50deg)' }, { transform: 'scale(1) rotate(0deg)' }], { delay: D(tb + 800), duration: D(2500), easing: 'cubic-bezier(.2,.75,.25,1)' });
+      anim(ctr, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { delay: D(tb + 1200), duration: D(1000), easing: 'cubic-bezier(.3,.8,.3,1.1)' });
+      later(delay + Ts / K * .8 + 1600, Music.chime);
+    }
+
+    // Vaivén suave con el viento
+    if (!reduce && swaying < MAX_SWAY) {
+      swaying++;
+      const amp = 1 + 1.8 * (stemH / H), dur = 4200 + r() * 3200;
+      anim(sway, [{ transform: `rotate(${-amp}deg)` }, { transform: `rotate(${amp}deg)` }],
+        { fill: 'none', duration: dur, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out', delay: -Math.random() * dur });
+    }
+  }
+
+  function plant(i, delay, o) {
+    const sp = spec(i, o);
+    if (!o || o.xf == null) {                       // buscar un hueco libre en su plano
+      const gap = sp.layer === 2 ? .15 : .11, same = planted.filter(q => q.layer === sp.layer);
+      let best = sp.xf, bestD = -1;
+      for (let k = 0; k < 8; k++) {
+        const c = (sp.xf + k * .091) % 1;
+        const d = same.reduce((m, q) => Math.min(m, Math.abs(q.xf - c)), 1);
+        if (d > bestD) { best = c; bestD = d; }
+        if (d >= gap) break;
+      }
+      sp.xf = best;
+    }
+    planted.push(sp);
+    draw(sp, true, delay || 0);
+  }
+  function rebuild() { build(); planted.forEach(sp => draw(sp, false, 0)); }
+  function clear() { planted = []; swaying = 0; layers.forEach(g => { g.textContent = ''; }); }
+  function fadeOut(ms, done) {
+    layers.forEach(g => { g.style.opacity = 0; });
+    setTimeout(() => {
+      clear();
+      layers.forEach(g => { g.style.transition = 'none'; g.style.opacity = 1; void g.getBoundingClientRect(); g.style.transition = ''; });
+      done();
+    }, ms);
+  }
+  function hideSeed() { seedGone = true; seed.classList.add('gone'); }
+  function showSeed() { seedGone = false; seed.classList.remove('gone'); }
+  function check() {
+    const w = host.clientWidth, h = host.clientHeight;
+    if (Math.abs(w - W) > 40 || Math.abs(h - H) > H * .18) rebuild();
+  }
+
+  // Tocar el jardín planta una flor nueva
+  let tapOn = false, tapN = 0, lastTap = 0;
+  host.addEventListener('pointerdown', e => {
+    if (!tapOn || planted.length >= 62 || e.timeStamp - lastTap < 160) return;
+    lastTap = e.timeStamp;
+    const rc = svg.getBoundingClientRect();
+    const xf = clamp(((e.clientX - rc.left) / rc.width - .05) / .9, 0, 1);
+    const yr = (e.clientY - rc.top) / rc.height;
+    plant(2000 + (++tapN), 0, { xf, layer: yr < .5 ? 0 : yr < .72 ? 1 : 2 });
+  });
+
+  build();
+  return { plant, hideSeed, showSeed, fadeOut, check, tap: v => { tapOn = v; } };
+})();
+
+/* ================= Luciérnagas (pantalla final) ================= */
+const Fx = (() => {
+  const c = $('#fx'), q = c.getContext('2d');
+  let w = 0, h = 0, dpr = 1, ps = [], raf = 0, run = false, last = 0, gf = 0;
+  const sp = document.createElement('canvas'); sp.width = sp.height = 64;
+  (() => {
+    const g = sp.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, 'rgba(255,244,180,1)'); r.addColorStop(.22, 'rgba(255,218,96,.6)'); r.addColorStop(1, 'rgba(255,200,60,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+  })();
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    c.style.width = w + 'px'; c.style.height = h + 'px';
+  }
+  const mk = initial => ({
+    x: Math.random() * w, y: initial ? h * (.3 + Math.random() * .7) : h * (1 + Math.random() * .1),
+    r: 6 + Math.random() * 10, vy: -(6 + Math.random() * 10), ph: Math.random() * 6.28, f: .5 + Math.random() * .9, dr: 6 + Math.random() * 12
+  });
+  function frame(ts) {
+    if (!run) return;
+    const dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts; gf = Math.min(1, gf + dt / 4);
+    q.setTransform(dpr, 0, 0, dpr, 0, 0); q.clearRect(0, 0, w, h);
+    const tt = ts / 1000;
+    for (const p of ps) {
+      p.y += p.vy * dt; p.x += Math.sin(tt * p.f * .7 + p.ph) * p.dr * dt;
+      if (p.y < -20) Object.assign(p, mk(false));
+      q.globalAlpha = Math.max(0, (.35 + .4 * Math.sin(tt * p.f + p.ph)) * gf);
+      q.drawImage(sp, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+    }
+    q.globalAlpha = 1; raf = requestAnimationFrame(frame);
+  }
+  return {
+    start() { if (reduce || run) return; size(); ps = Array.from({ length: w < 600 ? 16 : 26 }, () => mk(true)); gf = 0; run = true; last = performance.now(); raf = requestAnimationFrame(frame); },
+    stop() { run = false; cancelAnimationFrame(raf); q.clearRect(0, 0, w, h); },
+    resize() { if (run) size(); }
+  };
+})();
+
+/* ================= Estrellas ================= */
+(() => {
+  const box = $('#stars'), r = rng(42);
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('i'), d = 1 + r() * 1.4, lx = r() * 100, ty = r() * (lx > 14 && lx < 86 ? .3 : 1);
+    s.style.cssText = `left:${lx.toFixed(1)}%;top:calc((100% - var(--gh)*1.15) * ${ty.toFixed(3)});width:${d.toFixed(1)}px;height:${d.toFixed(1)}px;opacity:${(.25 + r() * .5).toFixed(2)}`;
+    box.appendChild(s);
+  }
+})();
+
+/* ================= Recorrido ================= */
+const pages = [null, $('#p1'), $('#p2'), $('#p3')];
+let busy = false;
+const reveal = (id, ms) => later(ms, () => { const n = $('#' + id); n.classList.add('in'); if (n.tagName === 'BUTTON') n.disabled = false; });
+const go = n => { pages.forEach((p, i) => p && p.classList.toggle('is-active', i === n)); pages[n].focus({ preventScroll: true }); };
+
+function intro() {
+  reveal('t1', 600); reveal('b1', 2000); reveal('go1', 3800); reveal('hint1', 4800);
+}
+
+$('#go1').addEventListener('click', () => {
+  if (busy) return; busy = true;
+  Music.start();
+  Garden.hideSeed();
+  Garden.plant(0, 300);
+  [3200, 4500, 5700, 6800, 7900, 9000, 10000, 11200].forEach((d, k) => Garden.plant(k + 1, d));
+  go(2);
+  reveal('l21', 2300); reveal('l22', 6000); reveal('l23', 9800); reveal('go2', 13000);
+});
+
+$('#go2').addEventListener('click', () => {
+  if (page3Started) return; page3Started = true;
+  go(3);
+  for (let i = 9; i < 27; i++) Garden.plant(i, 400 + (i - 9) * 420);
+  Fx.start();
+  reveal('l31', 1800); reveal('l32', 5800);
+  later(11800, () => $('#s3a').classList.add('hide'));
+  later(12400, () => $('#s3b').classList.remove('hide'));
+  reveal('t3', 12800); reveal('sg', 15800); reveal('hint3', 17600); reveal('again', 18400);
+  later(17600, () => Garden.tap(true));
+});
+let page3Started = false;
+
+$('#again').addEventListener('click', () => {
+  stopTimers(); Fx.stop(); Garden.tap(false);
+  document.querySelectorAll('.rv.in').forEach(n => n.classList.remove('in'));
+  document.querySelectorAll('.btn.rv').forEach(n => { n.disabled = true; });
+  $('#s3a').classList.remove('hide'); $('#s3b').classList.add('hide');
+  go(1);
+  Garden.fadeOut(950, () => { Garden.showSeed(); busy = false; page3Started = false; intro(); });
+});
+
+let rz;
+addEventListener('resize', () => {
+  clearTimeout(rz);
+  rz = setTimeout(() => { Garden.check(); Fx.resize(); }, 250);
+});
+
+intro();
+})();
+</script>
+</body>
+</html>
